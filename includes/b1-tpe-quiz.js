@@ -75,6 +75,50 @@ function poolFor(topic) {
   return topic === 'all' ? bank : bank.filter(question => question.topic === topic);
 }
 
+function showStudySheet(topic, trigger) {
+  const questions = poolFor(topic);
+  const sheet = node('section', null, 'frame study-sheet');
+  sheet.tabIndex = -1;
+  sheet.setAttribute('aria-labelledby', 'study-sheet-title');
+
+  const heading = node('h1', 'Β1.3 ΤΠΕ – Μαθηματικά');
+  heading.id = 'study-sheet-title';
+  const scope = topic === 'all' ? 'Όλες οι θεματικές' : topics[topic].name;
+  const controls = node('div', null, 'actions study-controls');
+  const print = button('Εκτύπωση / Αποθήκευση PDF', 'primary', () => window.print());
+  controls.append(print, button('Επιστροφή στο κουίζ', 'secondary', () => {
+    sheet.remove();
+    app.hidden = false;
+    document.body.classList.remove('study-sheet-open');
+    trigger.focus();
+  }), node('p', 'Στο παράθυρο εκτύπωσης επίλεξε «Αποθήκευση ως PDF».'));
+  sheet.append(heading, node('p', 'Ερωτήσεις και λύσεις · ' + scope + ' · ' + questions.length + ' ερωτήσεις'), controls);
+
+  let number = 0;
+  for (const [key, theme] of Object.entries(topics)) {
+    const group = questions.filter(question => question.topic === key);
+    if (!group.length) continue;
+    const section = node('section');
+    section.append(node('h2', theme.name));
+    for (const question of group) {
+      const item = node('article', null, 'study-question');
+      item.append(node('h3', ++number + '. ' + question.prompt));
+      appendQuestionImage(item, question);
+      const answer = node('p');
+      answer.append(node('strong', 'Σωστή απάντηση. '), question.options[question.correct]);
+      item.append(answer, node('p', question.explanation), sourceNote(question));
+      section.append(item);
+    }
+    sheet.append(section);
+  }
+
+  app.after(sheet);
+  app.hidden = true;
+  document.body.classList.add('study-sheet-open');
+  window.scrollTo(0, 0);
+  sheet.focus({ preventScroll: true });
+}
+
 function mistakesPool() {
   return bank.filter(question => progressData.mistakes.includes(question.id));
 }
@@ -119,6 +163,11 @@ function showSetup() {
     document.querySelector('#available').textContent = total + ' διαθέσιμες ερωτήσεις';
   }
   updateCounts(settings.count);
+  const exportButton = button('Ερωτήσεις και λύσεις σε PDF', 'secondary', () => {
+    showStudySheet(topicSelect.value, exportButton);
+  });
+  form.querySelector('.launch').after(exportButton);
+  exportButton.classList.add('study-export');
   topicSelect.addEventListener('change', () => updateCounts(countSelect.value));
   document.querySelector('#runs').textContent = progressData.attempts;
   document.querySelector('#best').textContent = progressData.best === null ? '–' : percentage(progressData.best);

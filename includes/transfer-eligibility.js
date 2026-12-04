@@ -70,11 +70,17 @@
   function year(v){var n=Number(v);return Number.isFinite(n)?Math.max(0,n):0;}
   // Ανεξάρτητες επιλογές όπως στο e-Datacenter. Μία έγκυρη διαδρομή αρκεί.
   // Το legacy `qualification` γίνεται δεκτό για παλιούς callers/tests.
+  var EAE_ENTRY_DOCUMENTS_NOTE='Για απευθείας διορισμό στην ΕΑΕ βάσει ήδη ελεγμένων προσόντων δεν επανυποβάλλονται τα ίδια δικαιολογητικά ένταξης. Ελέγξτε χωριστά τυχόν νέα στοιχεία, κριτήρια μοριοδότησης και αποδεικτικά που απαιτούνται για τη συγκεκριμένη θέση. Πηγή: ΥΠΑΙΘΑ 164352/ΥΣ/02-12-2026.';
+  function eaeEntryDocumentsAlreadyChecked(input){
+    return input.origin==='eae' && input.directAppointment===true;
+  }
   function eae(a){
     a=a||{};
     var branch=a.branch||'other',selected=Array.isArray(a.qualifications)?a.qualifications.slice():[a.qualification||'none'];
     var allowed=Object.keys(EAE_TITLES);
     selected=selected.filter(function(q,i){return allowed.indexOf(q)!==-1&&selected.indexOf(q)===i;});
+    var alreadyChecked=eaeEntryDocumentsAlreadyChecked(a);
+    if(alreadyChecked)selected=[];
     var unmet=[],review=[],valid=[],invalid=[];
     selected.forEach(function(q){
       if(q==='experience'){
@@ -87,7 +93,7 @@
         else valid.push(q);
       }else valid.push(q);
     });
-    if(!selected.length)review.push('Επιλέξτε τουλάχιστον ένα από τα πέντε αποδεκτά προσόντα εξειδίκευσης ΕΑΕ.');
+    if(!alreadyChecked && !selected.length)review.push('Επιλέξτε τουλάχιστον ένα από τα πέντε αποδεκτά προσόντα εξειδίκευσης ΕΑΕ.');
     // An ineligible *extra* qualification is not fatal if another route is valid.
     if(!valid.length && invalid.length)unmet=unmet.concat(invalid);
     else if(invalid.length)review=review.concat(invalid.map(function(t){return 'Πρόσθετο δηλωμένο προσόν προς διόρθωση: '+t;}));
@@ -209,7 +215,7 @@
       status:verdict==='not_established'?'Δεν πληρούνται όλες οι ελεγχόμενες βασικές προϋποθέσεις με τα δηλωμένα στοιχεία':
         verdict==='needs_verification'?'Χρειάζονται έλεγχοι/στοιχεία':'Αρχικός έλεγχος συμπληρώθηκε — η κρίση προσόντων γίνεται από τα αρμόδια όργανα'};
   }
-  global.EducationTransferEligibility=Object.freeze({eae:eae,music:music,art:art,intercultural:intercultural,returnToGeneral:returnToGeneral,dossier:dossier,
+  global.EducationTransferEligibility=Object.freeze({eae:eae,eaeEntryDocumentsAlreadyChecked:eaeEntryDocumentsAlreadyChecked,EAE_ENTRY_DOCUMENTS_NOTE:EAE_ENTRY_DOCUMENTS_NOTE,music:music,art:art,intercultural:intercultural,returnToGeneral:returnToGeneral,dossier:dossier,
     BASELINE_CIRCULAR:BASELINE_CIRCULAR,ART_BRANCHES:ART_BRANCHES,
     EAE_TITLES:Object.freeze(EAE_TITLES),MUSIC_SUBJECTS:Object.freeze(MUSIC_SUBJECTS),INTERCULTURAL_QUALIFICATIONS:INTERCULTURAL_QUALIFICATIONS});
 })(window);

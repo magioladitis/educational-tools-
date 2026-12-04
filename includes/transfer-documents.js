@@ -38,6 +38,12 @@ function coServiceInfo(value,mode){
 }
 
 function entry(id,title,detail,tag){return {id:id,title:title,detail:detail,tag:tag};}
+function eaeEntryDocumentsAlreadyChecked(){
+ var eligibility=global.EducationTransferEligibility;
+ var origin=optionalElement('transferEaeOrigin'), direct=optionalElement('transferEaeDirectAppointment');
+ return !!(eligibility && eligibility.eaeEntryDocumentsAlreadyChecked && origin && direct &&
+  eligibility.eaeEntryDocumentsAlreadyChecked({origin:origin.value,directAppointment:direct.checked}));
+}
 function eaeDocuments(){
  var inp={origin:$('transferEaeOrigin').value,area:$('transferEaeArea').value,destination:$('transferEaeDestination').value,
   branch:$('transferEaeBranch').value,qualification:$('transferEaeQualification').value,
@@ -47,9 +53,16 @@ function eaeDocuments(){
   teachingYears:$('transferEaeTeachingYears').value,newly:$('transferEaeNewly').checked,
   areaYears:$('transferEaeAreaYears').value,eaeYears:$('transferEaeExperienceYears').value};
  var k=global.EducationTransferEligibility, result=k?k.eae(inp):null;
- var chosen=result?result.selectedQualifications:inp.qualifications;
+ var alreadyChecked=eaeEntryDocumentsAlreadyChecked();
+ var chosen=alreadyChecked?[]:(result?result.selectedQualifications:inp.qualifications);
  // One document card per selected qualification; no second selection form inside the checklist.
  var rows=[];
+ if(alreadyChecked){
+  rows.push(entry('eae-entry-verified','Ήδη ελεγμένα δικαιολογητικά ένταξης στην ΕΑΕ',k.EAE_ENTRY_DOCUMENTS_NOTE,''));
+  if($('transferEaeNewDocuments').checked){
+   rows.push(entry('eae-new-documents','Νέα στοιχεία ή δικαιολογητικά ΕΑΕ','Υποβάλετε μόνο τα νέα στοιχεία που απαιτούνται για την αίτηση, σύμφωνα με την εγκύκλιο και τις οδηγίες της υπηρεσίας.','Συμπληρωματικός φάκελος'));
+  }
+ }
  if(chosen.indexOf('doctorate')!==-1)rows.push(entry('eae-doctorate','Διδακτορικό — τεκμηρίωση συνάφειας','Αν δεν καλύπτεται από απόφαση διαπίστωσης συνάφειας, ελέγξτε την απαιτούμενη περίληψη διατριβής. Για τίτλο αλλοδαπής απαιτούνται μετάφραση/αναγνώριση σύμφωνα με την εγκύκλιο.','Δικαιολογητικά τίτλου'));
  if(chosen.indexOf('masters')!==-1)rows.push(entry('eae-masters','Μεταπτυχιακό — τεκμηρίωση συνάφειας','Ελέγξτε αν ο τίτλος περιλαμβάνεται σε σχετική ΥΑ συνάφειας· διαφορετικά απαιτείται τεκμηρίωση προγράμματος με τουλάχιστον 50% μαθημάτων ΕΑΕ και περίληψη εργασίας, αν εκπονήθηκε. Ξένοι τίτλοι: μετάφραση/αναγνώριση.','Δικαιολογητικά τίτλου'));
  if(chosen.indexOf('two_year')!==-1)rows.push(entry('eae-two-year','Πτυχίο διετούς μετεκπαίδευσης στην ΕΑΕ','Ελέγξτε τον τίτλο διετούς μετεκπαίδευσης των Διδασκαλείων ή τη νόμιμη αναγνώριση ισότιμου τίτλου αλλοδαπής.','Αποδεικτικό εξειδίκευσης'));
@@ -203,6 +216,7 @@ function submissionChannel(d){
  if(id==='coservice'||id==='locality'||id==='children-specific'){
   return {kind:'email',text:'Αποστολή με email στη ΔΔΕ οργανικής — όπου απαιτούνται αποδεικτικά'};
  }
+ if(id==='eae-entry-verified')return {kind:'check',text:'Χωρίς επανυποβολή των ήδη ελεγμένων δικαιολογητικών ένταξης'};
  if(id==='eae-5year')return {kind:'check',text:'Διασταύρωση υπηρεσίας από ΔΔΕ · mydocs μόνο για τυχόν πρόσθετα αποδεικτικά'};
  if(/^eae-/.test(id)||/^music-/.test(id)||/^art-/.test(id)||/^ic-/.test(id)){
   return {kind:'mydocs',text:'Υποβολή μέσω mydocs — μόνο αν απαιτείται νέος/συμπληρωματικός φάκελος'};
@@ -316,7 +330,15 @@ var SUBMISSION_GUIDANCE={
 };
 function submissionGuideData(){
  var mode=$('mode')?$('mode').value:'region';
- return SUBMISSION_GUIDANCE[mode]||SUBMISSION_GUIDANCE.region;
+ var guide=SUBMISSION_GUIDANCE[mode]||SUBMISSION_GUIDANCE.region;
+ if(['smeae','eae_sensory','kedasy'].indexOf(mode)!==-1 && eaeEntryDocumentsAlreadyChecked()){
+  var lines=guide.lines.slice();
+  lines[1]=global.EducationTransferEligibility.EAE_ENTRY_DOCUMENTS_NOTE;
+  if(mode==='eae_sensory')lines[1]+=' Για το αποδεικτικό ΕΝΓ ή Braille ακολουθήστε τη διαδικασία mydocs όταν απαιτείται υποβολή.';
+  if(mode==='smeae')lines[2]='Η ηλεκτρονική αίτηση μετάθεσης υποβάλλεται στο teachers.minedu.gov.gr.';
+  return {title:guide.title,lines:lines};
+ }
+ return guide;
 }
 /* 3.22.151 — prominent, route-aware entry to the existing message composer.
  * Only genuinely actionable documents determine the visible email/mydocs callout.

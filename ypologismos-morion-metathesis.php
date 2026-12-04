@@ -113,6 +113,9 @@ foreach (teacherSpecialties() as $specialtyCode => $specialtyData) {
               <option value="eae">Από δομή ΕΑΕ προς άλλη δομή ΕΑΕ</option>
             </select>
           </div>
+          <div class="check-row" id="transferEaeDirectAppointmentRow" hidden>
+            <label><input id="transferEaeDirectAppointment" type="checkbox"> Διορίστηκα απευθείας στην ΕΑΕ βάσει προσόντων που έχουν ήδη ελεγχθεί</label>
+          </div>
           <div class="field"><label for="transferEaeArea">Περιοχή της μετάθεσης</label>
             <select id="transferEaeArea"><option value="other">Άλλη περιοχή μετάθεσης</option><option value="same">Ίδια περιοχή μετάθεσης / βελτίωση</option></select>
           </div>
@@ -418,6 +421,7 @@ foreach (teacherSpecialties() as $specialtyCode => $specialtyData) {
 
 <?php sourceCardStart(); ?>
   <p>Οι λίστες δικαιολογητικών είναι οδηγός προετοιμασίας και απαιτούν επαλήθευση με την εγκύκλιο της αντίστοιχης περιόδου αιτήσεων. Οι οδηγίες δικαιολογητικών και οι βασικές προϋποθέσεις επικαιροποιήθηκαν βάσει της εγκυκλίου μεταθέσεων Δ.Ε. 2026–2027 (138014/Ε2/15-10-2026). Ο αριθμητικός υπολογισμός παραμένει ο υφιστάμενος, βάσει του π.δ. 50/1996, και πρέπει να επιβεβαιώνεται με το επίσημο μητρώο.</p>
+  <p>Διευκρίνιση για την επανυποβολή δικαιολογητικών ένταξης στην ΕΑΕ: απάντηση ΥΠΑΙΘΑ 164352/ΥΣ/02-12-2026 στην κοινοβουλευτική ερώτηση 486/15-10-2026, σελ. 1.</p>
   <?php sourceCardLinksStart(); ?>
     <?php sourceCardLink('https://diavgeia.gov.gr/doc/ΨΚΩΖ46ΝΚΠΔ-63Κ?inline=true', 'Διαύγεια — Εγκύκλιος μεταθέσεων Δ.Ε. 2026–2027 · 138014/Ε2 ↗'); ?>
     <?php sourceCardLink('https://www.minedu.gov.gr/site/71035-15-10-26-metatheseis-ekpaideutikon-deuterobathmias-ekpaideuses-scholikou-etous-2026-2027', 'ΥΠΑΙΘΑ — Εγκύκλιος μεταθέσεων Δ.Ε. 2026–2027 · 138014/Ε2 ↗'); ?>

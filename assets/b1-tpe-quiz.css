@@ -101,3 +101,41 @@ details p{white-space:pre-line;margin-top:.55rem}
 .good{color:var(--green)}
 @media(max-width:800px){.dashboard{grid-template-columns:1fr}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-graphic{opacity:.55;width:44%}.intro{max-width:440px}}
 @media(max-width:540px){.frame{width:calc(100% - 1.5rem)}.hero-inner{min-height:0;padding-block:2rem}.hero-graphic{opacity:.27;width:60%;mask-image:linear-gradient(to right,transparent,#000 42%)}.card{padding:1rem}.modes{grid-template-columns:1fr}.mode{min-height:0}.topics{grid-template-columns:1fr}.filters{grid-template-columns:minmax(0, 1.8fr) minmax(0,1fr)}.option{align-items:flex-start}.option input{margin-top:.3rem}.option .mark{flex-basis:min-content}}
+
+.study-export { margin-top: 1rem; }
+.study-sheet { max-width: 860px; padding-block: 1.5rem; }
+.study-sheet h2 { margin: 1.35em 0 .45em; }
+.study-question { padding-block: .6em; border-bottom: 1px solid var(--line); }
+.study-question h3 { font-size: 1em; }
+.study-question h3, .study-question p { white-space: pre-line; overflow-wrap: anywhere; }
+.study-question p { margin-top: .25em; }
+.study-question .muted { font-size: .85em; }
+.study-controls p { flex-basis: 100%; }
+
+@media print {
+  @page b1-study { size: A4; margin: 12mm 14mm; }
+
+  body.b1-tpe-quiz.study-sheet-open {
+    background: white;
+    color: black;
+    margin: 0;
+  }
+  body.study-sheet-open > :not(#main-content),
+  body.study-sheet-open #main-content > :not(.study-sheet),
+  .study-sheet .study-controls { display: none !important; }
+  body.study-sheet-open #main-content,
+  body.study-sheet-open .study-sheet {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .study-sheet { page: b1-study; font-size: 10pt; line-height: 1.28; }
+  .study-sheet h1 { font-size: 16pt; }
+  .study-sheet h2 { font-size: 12pt; break-after: avoid-page; }
+  .study-question { break-inside: avoid-page; }
+  .study-question .question-image { width: 48mm; }
+  .study-question .muted, .study-question a { color: #333; }
+}

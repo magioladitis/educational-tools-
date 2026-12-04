@@ -444,7 +444,7 @@
     var qualifications=Array.prototype.map.call(document.querySelectorAll('[data-eae-qualification]:checked'),function(input){return input.getAttribute('data-eae-qualification');});
     // Retain a legacy field for older consumers without making it an additional UI control.
     byId('transferEaeQualification').value=qualifications[0]||'none';
-    return {origin:byId('transferEaeOrigin').value,area:byId('transferEaeArea').value,destination:byId('transferEaeDestination').value,branch:byId('transferEaeBranch').value,
+    return {origin:byId('transferEaeOrigin').value,directAppointment:byId('transferEaeDirectAppointment').checked,area:byId('transferEaeArea').value,destination:byId('transferEaeDestination').value,branch:byId('transferEaeBranch').value,
       qualification:qualifications[0]||'none',qualifications:qualifications,eaeYears:byId('transferEaeExperienceYears').value,
       sensoryCertification:byId('transferEaeSensoryCertification').value,
       teachingYears:byId('transferEaeTeachingYears').value,newly:byId('transferEaeNewly').checked,
@@ -583,7 +583,13 @@
     if(sameArea)byId('firstPreference').checked=false;
     var origin=byId('transferEaeOrigin').value;
     var hasFiveYears=!!document.querySelector('[data-eae-qualification="experience"]:checked');
-    byId('transferEaeExperienceRow').style.display=eae&&hasFiveYears?'':'none';
+    var directAppointment=byId('transferEaeDirectAppointment');
+    var elig=global.EducationTransferEligibility;
+    var alreadyChecked=eae&&elig&&elig.eaeEntryDocumentsAlreadyChecked({origin:origin,directAppointment:directAppointment.checked});
+    byId('transferEaeDirectAppointmentRow').hidden=!eae||origin!=='eae';
+    byId('transferEaeQualificationsFieldset').hidden=alreadyChecked;
+    byId('transferEaePreviousYearFieldGrid').style.display=alreadyChecked?'none':'';
+    byId('transferEaeExperienceRow').style.display=eae&&!alreadyChecked&&hasFiveYears?'':'none';
     byId('transferEaeSensoryCertificationRow').style.display=eae&&byId('mode').value==='eae_sensory'?'':'none';
     byId('transferEaeGeneralYearsRow').style.display=eae&&origin==='general'?'':'none';
     byId('transferEaeNewlyRow').style.display=eae&&origin==='general'?'':'none';
@@ -594,7 +600,6 @@
     var artBranch=artLegacyBranch(byId('transferArtBranch').value);
     var isArtSpecialized=['pe08','pe11','pe79','pe9101','pe9102'].indexOf(artBranch)!==-1;
     byId('transferArtOrientationRow').style.display=art&&isArtSpecialized?'':'none';
-    var elig=global.EducationTransferEligibility;
     if(elig&&eae){
       var result=elig.eae(currentEaeInput());
       var advice=byId('transferEaeAdvice');
@@ -610,7 +615,8 @@
       advice.classList.toggle('transfer-eligibility-failed',verdict==='not_established');
       advice.classList.toggle('transfer-eligibility-review',verdict==='needs_verification');
       advice.classList.toggle('transfer-eligibility-met',verdict==='preliminary_met');
-      syncDossier('eae','transferEaePreviousYear','transferEaeNewDocuments','transferEaeDossierAdvice');
+      if(alreadyChecked)byId('transferEaeDossierAdvice').textContent=elig.EAE_ENTRY_DOCUMENTS_NOTE;
+      else syncDossier('eae','transferEaePreviousYear','transferEaeNewDocuments','transferEaeDossierAdvice');
     }
     if(elig&&music){
       var mr=elig.music(currentMusicInput());
@@ -650,6 +656,7 @@
     byId('eligibleChildren').value = '0';
     ['familyStatusEligible', 'coService', 'locality', 'firstPreference'].forEach(function (id) { byId(id).checked = false; });
     byId('transferEaeOrigin').value='general';
+    byId('transferEaeDirectAppointment').checked=false;
     byId('transferEaeArea').value='other';
     byId('transferEaeDestination').value='smeae';
     byId('transferEaeBranch').value='other';
