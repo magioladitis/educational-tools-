@@ -299,7 +299,7 @@
       if (targetDays <= currentDays) continue;
       const parts = servicePartsFromDays(targetDays);
       const futureOptions = Object.assign({}, options, parts);
-      const futureResult = calculateBase(futureOptions);
+      const futureResult = applyModelSchoolRules(futureOptions, calculateBase(futureOptions));
       if (futureResult.valid && Number(futureResult.hours) < Number(currentResult.hours)) {
         const remainingDays = targetDays - currentDays;
         return {
@@ -314,9 +314,32 @@
     return { exists: false, label: "Δεν προβλέπεται περαιτέρω μείωση" };
   }
 
+  function applyModelSchoolRules(options, result) {
+    if (!result.valid || !options.modelSchool || !["primary", "secondary"].includes(result.level)) {
+      return result;
+    }
+
+    const activityHours = Math.min(2, nonNegativeInteger(options.approvedActivityHours));
+    const ibHours = result.level === "secondary" && options.ibCoordinator ? 4 : 0;
+    if (!activityHours && !ibHours) return result;
+
+    const hours = result.hours - ibHours;
+    if (activityHours > hours) {
+      return { valid: false, error: "Οι δηλωμένες ώρες δράσεων και συντονισμού IB υπερβαίνουν το βασικό διδακτικό ωράριο." };
+    }
+
+    return Object.assign({}, result, {
+      hours: hours,
+      baseHours: result.hours,
+      activityHours: activityHours,
+      ibHours: ibHours,
+      remainingTeachingHours: hours - activityHours
+    });
+  }
+
   function calculate(options) {
     options = options || {};
-    const result = calculateBase(options);
+    const result = applyModelSchoolRules(options, calculateBase(options));
     if (!result.valid) return result;
     const reduction = nextReduction(options, result);
     return Object.assign({}, result, {

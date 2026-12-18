@@ -123,6 +123,37 @@
           )); ?>
         </div>
 
+        <div id="modelSchoolFields">
+          <div class="field-grid">
+            <div class="field">
+              <label for="modelSchool">Πρότυπο / Πειραματικό σχολείο</label>
+              <select id="modelSchool">
+                <option value="no">Όχι</option>
+                <option value="yes">Ναι</option>
+              </select>
+            </div>
+            <div class="field hidden" id="approvedActivityField">
+              <label for="approvedActivityHours">Εγκεκριμένες ώρες για δράσεις Π.Σ. / ΠΕΙ.Σ.<small>Καταχώρισε τις ώρες που ορίζει η απόφαση της Δ.Ε.Π.Π.Σ.</small></label>
+              <select id="approvedActivityHours" disabled>
+                <option value="0">0 ώρες</option>
+                <option value="1">1 ώρα</option>
+                <option value="2">2 ώρες</option>
+              </select>
+            </div>
+            <div class="field hidden" id="ibCoordinatorField">
+              <label for="ibCoordinator">Ορισμός ως συντονιστή/τριας IB σε Πρότυπο ή Πειραματικό ΓΕΛ</label>
+              <select id="ibCoordinator" disabled>
+                <option value="no">Όχι</option>
+                <option value="yes">Ναι</option>
+              </select>
+            </div>
+          </div>
+          <?php calculatorDisclosure(array(
+            'summary' => 'Δράσεις, όμιλοι και συντονισμός IB',
+            'html' => 'Για καινοτόμες δράσεις μπορούν να διατεθούν έως <strong>2 ώρες</strong> από το διδακτικό ωράριο, μετά από πρόταση του ΕΠ.Ε.Σ. και έγκριση της Δ.Ε.Π.Π.Σ. Οι ώρες ομίλων και ενισχυτικής διδασκαλίας προσμετρώνται στη συμπλήρωση του διδακτικού ωραρίου. Ο ορισμός ως συντονιστή/τριας του Διεθνούς Απολυτηρίου (IB) σε Πρότυπο ή Πειραματικό ΓΕΛ μειώνει το διδακτικό ωράριο κατά <strong>4 ώρες εβδομαδιαίως</strong>.'
+          )); ?>
+        </div>
+
         <div id="eepFields" class="hidden">
           <?php calculatorDisclosure(array(
             'summary' => 'Πώς διαμορφώνεται το ωράριο ΕΕΠ;',
@@ -139,7 +170,7 @@
 
         <?php calculatorDisclosure(array(
           'summary' => 'Ειδικές περιπτώσεις και εξαιρέσεις',
-          'html' => '<strong>Ειδικές περιπτώσεις:</strong> Σε Δημοτικό που έχει ενταχθεί στο Σύστημα Δικτύου Σχολικών Βιβλιοθηκών, οι <strong>3 ώρες</strong> του/της ορισμένου/ης Υπευθύνου λειτουργίας θεωρούνται διδακτικές· στη Δευτεροβάθμια δεν προβλέπεται αντίστοιχη μείωση. Επίσης, ειδικές ρυθμίσεις Προτύπων/Πειραματικών ή άλλες υπηρεσιακές διευκολύνσεις δεν εφαρμόζονται αυτόματα από τον παρόντα βασικό υπολογισμό.'
+          'html' => '<strong>Ειδικές περιπτώσεις:</strong> Σε Δημοτικό που έχει ενταχθεί στο Σύστημα Δικτύου Σχολικών Βιβλιοθηκών, οι <strong>3 ώρες</strong> του/της ορισμένου/ης Υπευθύνου λειτουργίας θεωρούνται διδακτικές· στη Δευτεροβάθμια δεν προβλέπεται αντίστοιχη μείωση. Επίσης, άλλες υπηρεσιακές διευκολύνσεις δεν εφαρμόζονται αυτόματα από τον παρόντα βασικό υπολογισμό.'
         )); ?>
 
         <?php calculatorActions(array(
@@ -163,6 +194,9 @@
       )); ?>
       <?php calculatorResultRow(array('label' => 'Κατηγορία / βαθμίδα', 'value' => 'Πρωτοβάθμια', 'value_id' => 'levelResult')); ?>
       <?php calculatorResultRow(array('label' => 'Υπηρεσία', 'value' => '0 έτη', 'value_id' => 'serviceResult')); ?>
+      <div id="modelSchoolResult" class="hidden">
+        <?php calculatorResultRow(array('label' => 'Κατανομή ωραρίου', 'value' => '—', 'value_id' => 'modelSchoolBreakdown')); ?>
+      </div>
       <?php calculatorResultRow(array('label' => 'Χρόνος μέχρι την επόμενη μείωση ωραρίου', 'value' => '—', 'value_id' => 'nextReductionResult')); ?>
       <?php calculatorDisclosure(array(
         'class' => 'edu-result-disclosure',
@@ -189,6 +223,10 @@
     <?php sourceCardLink('https://www.e-nomothesia.gr/kat-ekpaideuse/deuterobathmia-ekpaideuse/upourgike-apophase-66079-d3-2018.html', 'Υ.Α. 66079/Δ3/2018 (Β΄ 1585) — ωράριο ΕΕΠ / ΕΒΠ ↗'); ?>
     <?php sourceCardLink('https://www.e-nomothesia.gr/kat-ekpaideuse/nomos-4386-2016-phek-83a-11-5-2016-ruthmiseis-gia-thn-ereyna.html', 'Ν. 4386/2016 — Εργαστήρια Ε.Κ./ΕΠΑ.Λ. ↗'); ?>
     <?php sourceCardLink('https://diavgeia.gov.gr/doc/6%CE%94%CE%99246%CE%9D%CE%9A%CE%A0%CE%94-29%CE%A4?inline=true', 'ΔΙΑΥΓΕΙΑ — 132906/Ε3/06-11-2024 (6ΔΙ246ΝΚΠΔ-29Τ) — εργαστήρια και σχολικές βιβλιοθήκες ↗'); ?>
+    <?php sourceCardLink('https://www.e-nomothesia.gr/kat-ekpaideuse/deuterobathmia-ekpaideuse/upourgike-apophase-78054-d6-2020.html', 'Υ.Α. 78054/Δ6/2020 (Β΄ 2494) — δράσεις, όμιλοι και ενισχυτική διδασκαλία ↗'); ?>
+    <?php sourceCardLink('https://www.iep.edu.gr/images/IEP/Dioikisi_Domi/Ti_einai_to_iep/Nomoi/2024_%CE%BD46922020_%CE%BA%CF%89%CE%B4%CE%B9%CE%BA.pdf', 'Ν. 4692/2020, άρθρο 17 παρ. 5 — προσμέτρηση ωρών ομίλων ↗'); ?>
+    <?php sourceCardLink('https://www.alfavita.gr/sites/default/files/2026-11/diathesi_ekpaideftikon_protipa.pdf', 'Δ.Ε.Π.Π.Σ. — έγκριση δράσεων και διάθεση ωρών 2026–2027 (ΑΔΑ ΨΚ5Ψ46ΝΚΠΔ-2Υ6) ↗'); ?>
+    <?php sourceCardLink('https://www.iep.edu.gr/wp-content/uploads/2025/06/%CE%A5%CE%91_46245_%CE%946.pdf', 'Υ.Α. 46245/Δ6/2025 (Β΄ 2183) — ωράριο συντονιστών IB ↗'); ?>
   <?php sourceCardLinksEnd(); ?>
   <?php sourceCardDisclaimerStart(); ?>Το αποτέλεσμα είναι ενημερωτικό και δεν υποκαθιστά υπηρεσιακή πράξη καθορισμού ωραρίου.<?php sourceCardDisclaimerEnd(); ?>
 <?php sourceCardEnd(); ?>

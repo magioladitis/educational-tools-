@@ -20,6 +20,10 @@
   const sectionsField = byId('sectionsField');
   const branchField = byId('branchField');
 
+  const modelSchool = byId('modelSchool');
+  const approvedActivityHours = byId('approvedActivityHours');
+  const ibCoordinator = byId('ibCoordinator');
+
   function value(id) { return byId(id).value; }
   function numberValue(id, max) {
     const n = Math.max(0, Math.floor(Number(value(id)) || 0));
@@ -45,6 +49,16 @@
     eepFields.classList.toggle('hidden', !isEep);
     ebpFields.classList.toggle('hidden', !isEbp);
     [serviceYearField, serviceMonthField, serviceDayField, serviceInfo].forEach(el => el.classList.toggle('hidden', isEbp));
+    const isTeacherLevel = !isEep && !isEbp;
+    const isModelSchool = isTeacherLevel && modelSchool.value === 'yes';
+    byId('modelSchoolFields').classList.toggle('hidden', !isTeacherLevel);
+    modelSchool.disabled = !isTeacherLevel;
+    approvedActivityHours.disabled = !isModelSchool;
+    ibCoordinator.disabled = !isModelSchool || !isSecondary;
+    byId('approvedActivityField').classList.toggle('hidden', approvedActivityHours.disabled);
+    byId('ibCoordinatorField').classList.toggle('hidden', ibCoordinator.disabled);
+    if (approvedActivityHours.disabled) approvedActivityHours.value = '0';
+    if (ibCoordinator.disabled) ibCoordinator.value = 'no';
     const role = secondaryRole.value;
     sectionsField.classList.toggle('hidden', !isSecondary || role !== 'director');
     branchField.classList.toggle('hidden', !isSecondary || ['director', 'lab_director', 'vice_or_sector'].includes(role));
@@ -56,7 +70,10 @@
       level: level.value,
       years: numberValue('serviceYears', 50),
       months: numberValue('serviceMonths', 11),
-      days: numberValue('serviceDays', 29)
+      days: numberValue('serviceDays', 29),
+      modelSchool: !modelSchool.disabled && modelSchool.value === 'yes',
+      approvedActivityHours: numberValue('approvedActivityHours', 2),
+      ibCoordinator: !ibCoordinator.disabled && ibCoordinator.value === 'yes'
     };
     if (level.value === 'primary') {
       options.schoolType = value('schoolType');
@@ -71,6 +88,7 @@
     const result = window.EducationTeachingHours.calculate(options);
     const status = byId('statusResult');
     byId('hoursCap').textContent = ['eep', 'ebp'].includes(level.value) ? 'Υποχρεωτικό ωράριο υποστηρικτικού έργου' : 'Υποχρεωτικό διδακτικό ωράριο';
+    byId('modelSchoolResult').classList.toggle('hidden', result.baseHours === undefined);
     if (!result.valid) {
       byId('hoursResult').textContent = '—';
       byId('levelResult').textContent = level.value === 'secondary' ? 'Δευτεροβάθμια' : (level.value === 'eep' ? 'ΕΕΠ' : (level.value === 'ebp' ? 'ΕΒΠ' : 'Πρωτοβάθμια'));
@@ -83,6 +101,15 @@
     }
 
     byId('hoursResult').textContent = result.hours;
+    if (result.baseHours !== undefined) {
+      const breakdown = ['Βασικό ωράριο: ' + result.baseHours + ' ώρες'];
+      if (result.ibHours) breakdown.push('Μείωση IB: ' + result.ibHours + ' ώρες');
+      if (result.activityHours) {
+        breakdown.push('Διδασκαλία: ' + result.remainingTeachingHours + (result.remainingTeachingHours === 1 ? ' ώρα' : ' ώρες'));
+        breakdown.push('Εγκεκριμένες δράσεις: ' + result.activityHours + (result.activityHours === 1 ? ' ώρα' : ' ώρες'));
+      }
+      byId('modelSchoolBreakdown').textContent = breakdown.join(' · ');
+    }
     byId('levelResult').textContent = result.level === 'eep' ? 'ΕΕΠ' : (result.level === 'ebp' ? 'ΕΒΠ' : (result.level === 'secondary' ? 'Δευτεροβάθμια' : (result.schoolType === 'kindergarten' ? 'Νηπιαγωγείο' : 'Δημοτικό')));
     byId('serviceResult').textContent = result.serviceLabel;
     byId('nextReductionResult').textContent = result.nextReductionLabel || 'Δεν προβλέπεται περαιτέρω μείωση';
@@ -102,6 +129,7 @@
     secondaryRole.value = 'teacher';
     byId('hourCategory').value = 'PE';
     byId('sections').value = '3-5';
+    modelSchool.value = 'no';
     calculate();
   }
 
