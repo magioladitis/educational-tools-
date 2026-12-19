@@ -5,38 +5,6 @@ require_once __DIR__ . '/includes/components/tool-card.php';
 
 $groups = isset($catalog['groups']) && is_array($catalog['groups']) ? $catalog['groups'] : array();
 $tools = isset($catalog['tools']) && is_array($catalog['tools']) ? $catalog['tools'] : array();
-// Register the competition calendar once, even if the shared catalogue already lists it.
-$hasContestCalendar = false;
-$usedToolNumbers = array();
-foreach ($tools as $entry) {
-    if (isset($entry['href']) && basename((string) parse_url($entry['href'], PHP_URL_PATH)) === 'diagonismoi.php') {
-        $hasContestCalendar = true;
-    }
-    if (isset($entry['number'])) {
-        $usedToolNumbers[(int) $entry['number']] = true;
-    }
-}
-if (!$hasContestCalendar) {
-    $calendarNumber = 102;
-    while (isset($usedToolNumbers[$calendarNumber])) {
-        ++$calendarNumber;
-    }
-    array_unshift($tools,
-        array(
-            'number' => $calendarNumber,
-            'href' => 'diagonismoi.php',
-            'group' => 'ypiresiaka',
-            'categories' => 'σχολική μονάδα μαθητικοί διαγωνισμοί',
-            'search' => 'διαγωνισμοί μαθητικοί ημερολόγιο προκηρύξεις προθεσμίες συμμετοχή φεστιβάλ',
-            'tag' => 'Σχολικές δράσεις • BETA',
-            'tag_class' => 'green',
-            'new' => true,
-            'title' => 'Μαθητικοί διαγωνισμοί',
-            'description' => 'Βρες διαγωνισμούς ανά βαθμίδα και θέμα και πρόσθεσε υπενθυμίσεις στο ημερολόγιό σου.'
-        )
-    );
-    $catalog['tools'] = $tools;
-}
 
 $toolsByGroup = array();
 $groupCounts = array();

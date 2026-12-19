@@ -3,9 +3,10 @@
  * Never add login, admin, API, POST, personal or database-dependent pages.
  */
 self.EDU_OFFLINE_REGISTRY = Object.freeze({
-  version: '3.22.225',
+  version: '3.22.226',
   pages: Object.freeze([
     "ergaleia.php",
+    "diagonismoi.php",
     "dikaioma-enischytikis-didaskalias.php",
     "exaskisi-pistopoiisis-b1-tpe.php",
     "ypologismos-morion-metathesis-protovathmia.php",

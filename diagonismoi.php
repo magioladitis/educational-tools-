@@ -85,7 +85,7 @@ const greekDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens'}).
 let today=greekDate(),mode='future',saved=new Set(),shown=[];
 try{saved=new Set(JSON.parse(localStorage.getItem('edu-contests-'+data.year)||'[]'))}catch{}
 const events=data.competitions.flatMap(c=>c.events.map((e,j)=>({...c,...e,key:'event-'+c.id+'-'+j}))).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
-$('#year').textContent='ΣΧΟΛΙΚΟ ΕΤΟΣ '+data.year+' · BETA';
+$('#year').textContent='ΣΧΟΛΙΚΟ ΕΤΟΣ '+data.year;
 $('#updated').textContent='Ενημέρωση '+fmt(data.updated);
 for(let g of ['Νηπιαγωγείο','Δημοτικό','Γυμνάσιο','Λύκειο'])$('#grade').add(new Option(g,g));
 for(let t of [...new Set(events.map(e=>e.topic))].sort((a,b)=>a.localeCompare(b,'el')))$('#topic').add(new Option(t,t));
@@ -152,4 +152,5 @@ render();
 })();
 </script>
 <script src="<?= htmlspecialchars(edu_asset_url('assets/common.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
 </body></html>

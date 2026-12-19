@@ -40,6 +40,18 @@ return array(
     ),
     'tools' => array(
         array(
+            'number' => 42,
+            'href' => 'diagonismoi.php',
+            'group' => 'ypiresiaka',
+            'categories' => 'σχολική μονάδα μαθητικοί διαγωνισμοί',
+            'search' => 'διαγωνισμοί μαθητικοί ημερολόγιο προκηρύξεις προθεσμίες συμμετοχή φεστιβάλ',
+            'tag' => 'Σχολικές δράσεις',
+            'tag_class' => 'green',
+            'new' => true,
+            'title' => 'Μαθητικοί διαγωνισμοί',
+            'description' => 'Βρες διαγωνισμούς ανά βαθμίδα και θέμα και πρόσθεσε υπενθυμίσεις στο ημερολόγιό σου.'
+        ),
+        array(
             'number' => 39,
             'href' => 'exaskisi-pistopoiisis-b1-tpe.php',
             'group' => 'epimorfosi-pistopoiisi',
@@ -64,7 +76,7 @@ return array(
             'description' => 'Έλεγχος κλάδου και πινάκων για Γυμνάσιο ή ΕΔΕΜ 2026–2027, ειδικές περιπτώσεις και σύντομος οδηγός αίτησης στο ΟΠΣΥΔ.'
         ),
         array(
-            'number' => 100,
+            'number' => 40,
             'href' => 'elegxos-proypotheseon-diefthynti.php',
             'group' => 'ypiresiaka',
             'categories' => 'διευθυντές θέσεις ευθύνης προϋποθέσεις μόρια μοριοδότηση υπηρεσία στελέχη',
@@ -76,7 +88,7 @@ return array(
             'description' => 'Έλεγχος υποψηφιότητας και υπολογισμός μορίων προσόντων, εμπειρίας, αξιολόγησης και συνέντευξης, με χωριστή επιλογή διαδικασίας 100 ή 75 μορίων.'
         ),
         array(
-            'number' => 101,
+            'number' => 41,
             'href' => 'paidagogikos-symvoulos-mentoras.php',
             'group' => 'ypiresiaka',
             'categories' => 'σχολική μονάδα θέσεις ευθύνης παιδαγωγικός σύμβουλος μέντορας',
