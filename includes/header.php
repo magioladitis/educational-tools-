@@ -1,36 +1,70 @@
 <?php
 require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/components/source-card.php';
-require_once __DIR__ . '/components/page-hero.php';
-/** Common header / navigation for Educational Tools — shared UI. */
-?>
-<?php
+// Diagnostic stage names are fixed strings. Error details stay in the server log.
+$eduHeaderIssues = array();
+$eduHeaderReport = static function ($stage, Throwable $error) use (&$eduHeaderIssues) {
+    $eduHeaderIssues[] = $stage;
+    error_log('[edu-header] ' . $stage . ' ' . get_class($error) . ' in ' .
+        basename($error->getFile()) . ' line ' . $error->getLine() . ' ' . $error->getMessage());
+};
+foreach (array('components/source-card.php', 'components/page-hero.php') as $eduHeaderPart) {
+    try {
+        if (!is_readable(__DIR__ . '/' . $eduHeaderPart)) {
+            throw new RuntimeException('Missing or unreadable component');
+        }
+        require_once __DIR__ . '/' . $eduHeaderPart;
+    } catch (Throwable $eduHeaderError) {
+        $eduHeaderReport($eduHeaderPart, $eduHeaderError);
+    }
+}
 $eduCurrentPage = basename(isset($_SERVER['SCRIPT_NAME']) ? (string) $_SERVER['SCRIPT_NAME'] : '');
 $eduHomeCurrent = $eduCurrentPage === 'ergaleia.php' ? ' aria-current="page"' : '';
 $eduDeadlinesCurrent = $eduCurrentPage === 'prothesmies.php' ? ' aria-current="page"' : '';
 $eduCurrentTool = null;
-$eduToolsCatalog = require __DIR__ . '/tools-catalog.php';
-if (isset($eduToolsCatalog['tools']) && is_array($eduToolsCatalog['tools'])) {
-    foreach ($eduToolsCatalog['tools'] as $eduToolCandidate) {
-        if (!is_array($eduToolCandidate) || empty($eduToolCandidate['href'])) continue;
-        $eduToolPath = parse_url((string) $eduToolCandidate['href'], PHP_URL_PATH);
-        if (basename((string) $eduToolPath) === $eduCurrentPage) {
-            $eduCurrentTool = $eduToolCandidate;
-            break;
+try {
+    if ($eduCurrentPage === 'ergaleia.php' && isset($catalog['tools']) && is_array($catalog['tools'])) {
+        $eduToolsCatalog = $catalog;
+    } else {
+        if (!is_readable(__DIR__ . '/tools-catalog.php')) {
+            throw new RuntimeException('Missing or unreadable catalogue');
+        }
+        $eduToolsCatalog = require __DIR__ . '/tools-catalog.php';
+    }
+    if (isset($eduToolsCatalog['tools']) && is_array($eduToolsCatalog['tools'])) {
+        foreach ($eduToolsCatalog['tools'] as $eduToolCandidate) {
+            if (!is_array($eduToolCandidate) || empty($eduToolCandidate['href'])) continue;
+            $eduToolPath = parse_url((string) $eduToolCandidate['href'], PHP_URL_PATH);
+            if (basename((string) $eduToolPath) === $eduCurrentPage) {
+                $eduCurrentTool = $eduToolCandidate;
+                break;
+            }
         }
     }
+} catch (Throwable $eduHeaderError) {
+    $eduHeaderReport('tools-catalog.php', $eduHeaderError);
+    $eduToolsCatalog = array();
+    $eduCurrentTool = null;
 }
 $eduCurrentToolHref = $eduCurrentTool && isset($eduCurrentTool['href']) ? (string) $eduCurrentTool['href'] : '';
 $eduCurrentToolTitle = $eduCurrentTool && isset($eduCurrentTool['title']) ? (string) $eduCurrentTool['title'] : '';
 // Aggregate only recognized tools; no visitor identifiers are collected.
-$eduAnalyticsAllowed = $eduCurrentTool
+$eduSkipStats = isset($_GET['edu_no_stats']) && $_GET['edu_no_stats'] === '1';
+$eduAnalyticsAllowed = !$eduSkipStats && $eduCurrentTool
     && empty($_SERVER['HTTP_X_EDU_OFFLINE_PREFETCH'])
     && empty($_COOKIE['edu_analytics_off'])
     && (!isset($_SERVER['HTTP_DNT']) || (string)$_SERVER['HTTP_DNT'] !== '1')
     && (!isset($_SERVER['HTTP_SEC_GPC']) || (string)$_SERVER['HTTP_SEC_GPC'] !== '1');
 if ($eduAnalyticsAllowed) {
-    require_once __DIR__ . '/analytics-store.php';
-    eduAnalyticsRecord($eduCurrentPage, 'view', 0);
+    try {
+        if (!is_readable(__DIR__ . '/analytics-store.php')) {
+            throw new RuntimeException('Missing or unreadable analytics store');
+        }
+        require_once __DIR__ . '/analytics-store.php';
+        eduAnalyticsRecord($eduCurrentPage, 'view', 0);
+    } catch (Throwable $eduHeaderError) {
+        $eduHeaderReport('analytics-store.php', $eduHeaderError);
+        $eduAnalyticsAllowed = false;
+    }
 }
 
 $eduHeaderFlags = ENT_QUOTES;
@@ -38,6 +72,8 @@ if (defined('ENT_SUBSTITUTE')) $eduHeaderFlags = $eduHeaderFlags | ENT_SUBSTITUT
 $eduHeaderEscape = function ($value) use ($eduHeaderFlags) {
     return htmlspecialchars((string) $value, $eduHeaderFlags, 'UTF-8');
 };
+if ($eduSkipStats) $eduHeaderIssues[] = 'stats-off';
+echo '<!-- edu-header-v2: ' . ($eduHeaderIssues ? implode(', ', $eduHeaderIssues) : 'ok') . ' -->';
 ?>
 <a class="edu-skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/specialty-code-normalization.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>

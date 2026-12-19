@@ -23,7 +23,7 @@ function eduAnalyticsCatalog()
 
 function eduAnalyticsDataDir()
 {
-    $configured = getenv('EDU_ANALYTICS_DATA_DIR');
+    $configured = function_exists('getenv') && is_callable('getenv') ? getenv('EDU_ANALYTICS_DATA_DIR') : false;
     // To keep data outside the web root, define an absolute directory here on the server.
     if (is_string($configured) && $configured !== '' && $configured[0] === '/') return rtrim($configured, '/');
     return dirname(__DIR__) . '/data/_private_analytics';
