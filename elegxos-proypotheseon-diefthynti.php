@@ -56,6 +56,7 @@
 Το αποτέλεσμα είναι ενδεικτικό και δεν πιστοποιεί δικαίωμα υποψηφιότητας. Ο κλάδος, η σχολική μονάδα, τα κωλύματα, οι ειδικές εξαιρέσεις και οι όροι της τρέχουσας προκήρυξης ελέγχονται από την αρμόδια υπηρεσία.
 <?php sourceCardDisclaimerEnd(); ?>
 <?php sourceCardEnd(); ?></main>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/school-leadership-calculations.js'), ENT_QUOTES, 'UTF-8'); ?>" defer></script>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/school-leadership-ui.js'), ENT_QUOTES, 'UTF-8'); ?>" defer></script>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/leadership-eligibility.js'), ENT_QUOTES, 'UTF-8'); ?>" defer></script>

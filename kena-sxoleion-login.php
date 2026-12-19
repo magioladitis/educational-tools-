@@ -58,7 +58,7 @@ $accountsReady = $serviceReady ? vacanciesAccountsReady() : false;
 </head>
 <body class="edu-ui edu-calc-standard edu-vacancies">
 <?php require_once __DIR__ . '/includes/header.php'; ?>
-<main class="page-shell vacancies-shell">
+<main id="main-content" tabindex="-1" class="page-shell vacancies-shell">
   <section class="hero vacancies-hero">
     <span class="hero-kicker">ΚΑΤΑΓΡΑΦΗ ΚΕΝΩΝ</span>
     <h1>Καταγραφή Κενών Σχολικών Μονάδων</h1>

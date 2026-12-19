@@ -60,7 +60,11 @@ if ($eduAnalyticsAllowed) {
             throw new RuntimeException('Missing or unreadable analytics store');
         }
         require_once __DIR__ . '/analytics-store.php';
-        eduAnalyticsRecord($eduCurrentPage, 'view', 0);
+        if (eduAnalyticsRecord($eduCurrentPage, 'view', 0) !== true) {
+            $eduAnalyticsAllowed = false;
+            $eduHeaderIssues[] = 'stats-write-failed';
+            error_log('[edu-header] analytics view not recorded');
+        }
     } catch (Throwable $eduHeaderError) {
         $eduHeaderReport('analytics-store.php', $eduHeaderError);
         $eduAnalyticsAllowed = false;
@@ -75,7 +79,7 @@ $eduHeaderEscape = function ($value) use ($eduHeaderFlags) {
 if ($eduSkipStats) $eduHeaderIssues[] = 'stats-off';
 echo '<!-- edu-header-v2: ' . ($eduHeaderIssues ? implode(', ', $eduHeaderIssues) : 'ok') . ' -->';
 ?>
-<a class="edu-skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
+<a class="edu-skip-link" href="<?= $eduCurrentPage === 'ypologismos-didaktikon-anagkon.php' ? '#schoolStaffingSimulator' : '#main-content' ?>">Μετάβαση στο κύριο περιεχόμενο</a>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/specialty-code-normalization.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/education-core.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/education-print.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>

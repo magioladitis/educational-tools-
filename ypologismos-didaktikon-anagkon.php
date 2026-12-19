@@ -1369,7 +1369,7 @@ staffingPerfEnd('specialty_labels');
 <?php require_once __DIR__ . '/includes/header.php'; ?>
 <?php require_once __DIR__ . '/includes/components/calculator-layout.php'; ?>
 
-<main id="schoolStaffingSimulator" class="app">
+<main tabindex="-1" id="schoolStaffingSimulator" class="app">
   <?php calculatorHero(array(
     'title_html' => 'Υπολογισμός διδακτικών αναγκών σχολικής μονάδας',
     'intro' => 'Καταχώρισε τα πραγματικά στοιχεία της σχολικής μονάδας και δες πώς μετατρέπεται το ωρολόγιο πρόγραμμα σε ώρες ανά κλάδο, διαθέσιμο προσωπικό και προτεινόμενη κατανομή.',

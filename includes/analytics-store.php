@@ -63,7 +63,9 @@ function eduAnalyticsRecord($tool, $event, $seconds)
     $rows = array();
     if (is_string($raw) && strpos($raw, $prefix) === 0) {
         $decoded = json_decode(substr($raw, strlen($prefix)), true);
-        if (is_array($decoded)) $rows = $decoded;
+        // Never replace a damaged monthly file with a new, empty history.
+        if (!is_array($decoded)) { flock($stream, LOCK_UN); fclose($stream); return false; }
+        $rows = $decoded;
     } elseif ($raw !== '') { flock($stream, LOCK_UN); fclose($stream); return false; }
     if (!isset($rows[$today]) || !is_array($rows[$today])) $rows[$today] = array();
     if (!isset($rows[$today][$tool]) || !is_array($rows[$today][$tool])) {
@@ -76,7 +78,7 @@ function eduAnalyticsRecord($tool, $event, $seconds)
     if ($ok) {
         rewind($stream);
         $ok = ftruncate($stream, 0) && fwrite($stream, $prefix . $json) === strlen($prefix . $json);
-        fflush($stream);
+        $ok = fflush($stream) && $ok;
     }
     flock($stream, LOCK_UN);
     fclose($stream);
