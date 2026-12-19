@@ -3,6 +3,7 @@ require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/legal-audit.php';
 $rows = legalAuditCatalogueRows();
 $counts = legalAuditSummaryCounts();
+$directoryCount = count(array_filter($rows, function ($row) { return !empty($row['tool_number']); }));
 $statusOrder = array('review_due' => 0, 'pending' => 1, 'partial' => 2, 'verified' => 3, 'not_applicable' => 4);
 usort($rows, function ($a, $b) use ($statusOrder) {
     $sa = isset($a['audit']['status']) ? $a['audit']['status'] : 'pending';
@@ -49,13 +50,14 @@ $h = function ($value) { return htmlspecialchars((string) $value, ENT_QUOTES, 'U
 <main id="main-content" class="legal-audit-page">
   <section class="legal-audit-hero">
     <h1>Νομική επικαιρότητα εργαλείων</h1>
+    <p><strong><?= $directoryCount ?> εργαλεία</strong> και <?= count($rows) - $directoryCount ?> πρόσθετες σελίδες. Οι μετρήσεις αφορούν και τις <?= count($rows) ?> εγγραφές.</p>
     <p>Κεντρικό μητρώο του τελευταίου <strong>καταγεγραμμένου</strong> ελέγχου πηγών. Η ημερομηνία δεν προκύπτει αυτόματα από την έκδοση του κώδικα: καταχωρίζεται μόνο όταν έχει γίνει πραγματικός νομικός/πηγικός έλεγχος. Για εργαλεία με ετήσιο ή σχολικό κύκλο υπάρχει επιπλέον <strong>εσωτερικό όριο προληπτικού επανελέγχου</strong>, ώστε να μετατρέπονται αυτόματα σε «Χρειάζεται επανέλεγχο» όταν πλησιάζει ο επόμενος κύκλος.</p>
   </section>
 
   <section class="legal-audit-summary" aria-label="Σύνοψη ελέγχων">
     <div class="legal-audit-stat"><strong><?php echo (int) $counts['verified']; ?></strong><span>πλήρεις έλεγχοι</span></div>
     <div class="legal-audit-stat"><strong><?php echo (int) $counts['partial']; ?></strong><span>στοχευμένοι έλεγχοι</span></div>
-    <div class="legal-audit-stat"><strong><?php echo (int) $counts['review_due']; ?></strong><span>χρειάζονται επανέλεγχο</span></div>
+    <div class="legal-audit-stat"><strong><?php echo (int) $counts['review_due']; ?></strong><span>για επανέλεγχο</span></div>
     <div class="legal-audit-stat"><strong><?php echo (int) $counts['pending']; ?></strong><span>χωρίς καταγραφή στο νέο μητρώο</span></div>
     <div class="legal-audit-stat"><strong><?php echo (int) $counts['not_applicable']; ?></strong><span>χωρίς αυτοτελή νομική λογική</span></div>
   </section>
@@ -71,7 +73,7 @@ $h = function ($value) { return htmlspecialchars((string) $value, ENT_QUOTES, 'U
     ?>
     <article class="legal-audit-row" id="<?php echo $h(str_replace('.', '-', $row['page'])); ?>">
       <div class="legal-audit-row__top">
-        <h2><a href="<?php echo $h($row['href']); ?>"><?php echo $h($row['title']); ?></a></h2>
+        <h2><a href="<?php echo $h($row['href']); ?>"><?= !empty($row['tool_number']) ? (int) $row['tool_number'] . ' · ' : 'Πρόσθετη σελίδα · ' ?><?php echo $h($row['title']); ?></a></h2>
         <span class="legal-audit-status legal-audit-status--<?php echo $h($status); ?>"><?php echo $h(legalAuditStatusLabel($status)); ?></span>
       </div>
       <div class="legal-audit-meta">
@@ -81,6 +83,13 @@ $h = function ($value) { return htmlspecialchars((string) $value, ENT_QUOTES, 'U
         <?php if (!empty($a['review_after'])): ?><span><strong>Προληπτικός επανέλεγχος από:</strong> <?php echo $h(legalAuditFormatDate($a['review_after'])); ?></span><?php endif; ?>
       </div>
       <?php if (!empty($a['scope'])): ?><p class="legal-audit-scope"><strong>Πεδίο ελέγχου:</strong> <?php echo $h($a['scope']); ?></p><?php endif; ?>
+      <?php if (!empty($a['references'])): ?>
+        <ul class="legal-audit-scope" aria-label="Πηγές ελέγχου">
+          <?php foreach ($a['references'] as $label => $url): ?>
+            <li><a href="<?= $h($url) ?>" target="_blank" rel="noopener noreferrer"><?= $h($label) ?> ↗</a></li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
       <?php if (!empty($a['review_trigger'])): ?><p class="legal-audit-trigger"><strong>Νέος έλεγχος όταν:</strong> <?php echo $h($a['review_trigger']); ?></p><?php endif; ?>
       <?php if (!empty($a['auto_review_due']) && !empty($a['review_due_reason'])): ?><p class="legal-audit-trigger"><strong>Αυτόματη ειδοποίηση:</strong> <?php echo $h($a['review_due_reason']); ?></p><?php endif; ?>
     </article>

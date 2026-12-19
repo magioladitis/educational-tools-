@@ -34,7 +34,7 @@ $hasUnverified = $verifiedCount < count($events);
     'intro' => 'Δείτε πότε πραγματοποιήθηκαν οι βασικές υπηρεσιακές διαδικασίες τα προηγούμενα έτη και ποιες ημερομηνίες έχουν ήδη ανακοινωθεί για τον τρέχοντα κύκλο.',
     'meta' => array(
       'Ιστορικό 2019–2026',
-      'Ενημέρωση: ' . $data['updated_at']
+      'Δεδομένα πίνακα: ' . $data['updated_at']
     ),
     'meta_class' => 'timeline-hero-meta',
     'meta_attrs' => array('aria-label' => 'Σύνοψη χρονοδιαγράμματος')
@@ -43,10 +43,13 @@ $hasUnverified = $verifiedCount < count($events);
   <section class="timeline-now edu-card" aria-labelledby="timelineNowTitle">
     <div>
       <span class="timeline-eyebrow">ΤΡΕΧΩΝ ΚΥΚΛΟΣ <?php echo $h($data['current_cycle']); ?></span>
-      <h2 id="timelineNowTitle">Τι γνωρίζουμε τώρα</h2>
-      <p><strong>Μεταθέσεις ΕΕΠ–ΕΒΠ 2026–2027:</strong> εκδόθηκε στις <strong>15/10/2026</strong> η εγκύκλιος 137906/Ε4. Οι ηλεκτρονικές αιτήσεις υποβάλλονται <strong>16/10–02/11/2026</strong> μέσω του <a href="https://teachers.minedu.gov.gr/" target="_blank" rel="noopener noreferrer">teachers.minedu.gov.gr ↗</a>.</p>
-      <p><strong>Μεταθέσεις εκπαιδευτικών Π.Ε. 2026–2027:</strong> εκδόθηκε στις <strong>15/10/2026</strong> η εγκύκλιος 138023/Ε2. Οι αιτήσεις υποβάλλονται <strong>16/10–02/11/2026</strong> μέσω του <a href="https://teachers.minedu.gov.gr/" target="_blank" rel="noopener noreferrer">teachers.minedu.gov.gr ↗</a>. Πίνακες μοριοδότησης: <strong>23/11</strong>· διορθώσεις: <strong>23–27/11/2026</strong>.</p>
-      <p><strong>Μεταθέσεις εκπαιδευτικών Δ.Ε. 2026–2027:</strong> εκδόθηκε στις <strong>15/10/2026</strong> η εγκύκλιος <strong>138014/Ε2</strong> (ΑΔΑ ΨΚΩΖ46ΝΚΠΔ-63Κ). Αιτήσεις <strong>16/10–02/11/2026</strong>, ανάρτηση πινάκων <strong>23/11</strong>, διορθώσεις <strong>23–27/11</strong> και ανάκληση έως <strong>31/12/2026, 15:00</strong>. Οι διαφορετικές ημερομηνίες Π.Ε., Δ.Ε. και ΕΕΠ–ΕΒΠ διατηρούνται χωριστά.</p>
+      <h2 id="timelineNowTitle">Ανάκληση αίτησης μετάθεσης 2026–2027</h2>
+      <p><strong>Πρωτοβάθμια</strong> · 31/12/2026. Η εγκύκλιος δεν ορίζει συγκεκριμένη ώρα.</p>
+      <p><strong>Δευτεροβάθμια και ΕΕΠ–ΕΒΠ</strong> · 31/12/2026 στις <strong>15:00</strong>.</p>
+      <p>Η ανάκληση ακυρώνει οριστικά την αίτηση. <a href="https://teachers.minedu.gov.gr/" target="_blank" rel="noopener noreferrer">Ηλεκτρονικό σύστημα μεταθέσεων ↗</a></p>
+      <p><a href="nomiki-epikairotita.php#xronodiagramma-ypiresiakon-metavolon-php">Έλεγχος προθεσμιών ανάκλησης στις 19/12/2026</a></p>
+      <details><summary>Αιτήσεις και πίνακες του ίδιου κύκλου</summary>
+      <p>Η περίοδος αιτήσεων ήταν 16/10–02/11/2026 για Π.Ε., Δ.Ε. και ΕΕΠ–ΕΒΠ. Για Π.Ε. και Δ.Ε. η ανάρτηση πινάκων είχε προγραμματιστεί για 23/11 και οι διορθώσεις για 23–27/11/2026.</p></details>
       <p><a href="https://www.minedu.gov.gr/site/71035-15-10-26-metatheseis-ekpaideutikon-deuterobathmias-ekpaideuses-scholikou-etous-2026-2027" target="_blank" rel="noopener noreferrer">ΥΠΑΙΘΑ — Μεταθέσεις Δ.Ε. 138014/Ε2, 2026–2027 ↗</a> · <a href="https://diavgeia.gov.gr/doc/ΨΚΩΖ46ΝΚΠΔ-63Κ?inline=true" target="_blank" rel="noopener noreferrer">Διαύγεια — ΑΔΑ ΨΚΩΖ46ΝΚΠΔ-63Κ ↗</a></p>
       <p><a href="https://www.minedu.gov.gr/site/71034-15-10-26-metatheseis-ekpaideutikon-protobathmias-ekpaideuses-scholikou-etous-2026-2027" target="_blank" rel="noopener noreferrer">ΥΠΑΙΘΑ — Μεταθέσεις Π.Ε. 138023/Ε2, 2026–2027 ↗</a> · <a href="https://diavgeia.gov.gr/doc/9Ρ7Ν46ΝΚΠΔ-5Κ5?inline=true" target="_blank" rel="noopener noreferrer">Διαύγεια — ΑΔΑ 9Ρ7Ν46ΝΚΠΔ-5Κ5 ↗</a></p>
       <p><a href="https://www.minedu.gov.gr/site/71033-15-10-26-prosklese-melon-eidikou-ekpaideutikou-prosopikou-eep-kai-eidikou-boethetikou-prosopikou-ebp-gia-ypobole-aiteseon-metatheses-scholikou-etous-2026-2027" target="_blank" rel="noopener noreferrer">ΥΠΑΙΘΑ — Μεταθέσεις ΕΕΠ–ΕΒΠ 137906/Ε4, 2026–2027 ↗</a> · <a href="https://diavgeia.gov.gr/doc/6ΑΒΑ46ΝΚΠΔ-ΠΡΘ?inline=true" target="_blank" rel="noopener noreferrer">Διαύγεια — ΑΔΑ 6ΑΒΑ46ΝΚΠΔ-ΠΡΘ ↗</a></p>
