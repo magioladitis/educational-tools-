@@ -24,7 +24,15 @@ if (!defined('EDU_TOOLS_YEAR')) {
 }
 
 if (!defined('EDU_TOOLS_VERSION')) {
-    define('EDU_TOOLS_VERSION', '3.22.228');
+    // Read the same small static file imported by the service worker. Never execute it in PHP.
+    $eduVersionSource = @file_get_contents(dirname(__DIR__) . '/version.js');
+    if (preg_match("~^self[.]EDU_TOOLS_VERSION = '([0-9]+[.][0-9]+[.][0-9]+)';$~D", trim((string)$eduVersionSource), $eduVersionParts)) {
+        define('EDU_TOOLS_VERSION', $eduVersionParts[1]);
+    } else {
+        define('EDU_TOOLS_VERSION', 'unknown');
+        error_log('[edu-version] Missing or invalid version.js');
+    }
+    unset($eduVersionSource, $eduVersionParts);
 }
 if (!function_exists('edu_asset_url')) {
     function edu_asset_url($path)

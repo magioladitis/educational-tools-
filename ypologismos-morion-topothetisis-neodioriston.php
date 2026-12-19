@@ -127,3 +127,5 @@
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/newly-appointed-placement-calculations.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
 <script src="<?php echo htmlspecialchars(edu_asset_url('assets/common.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/newly-appointed-placement-ui.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
+</body>
+</html>

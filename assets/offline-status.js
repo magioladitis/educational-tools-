@@ -1,9 +1,10 @@
 /* One compact warning for ALL cached public pages, not only transfers. */
 (function () {
   'use strict';
+  var snapshot = document.querySelector('meta[name=edu-snapshot]');
   function update() {
     var notice = document.getElementById('edu-offline-notice');
-    if (notice) notice.hidden = navigator.onLine;
+    if (notice) notice.hidden = !snapshot && navigator.onLine;
   }
   function init() {
     if (!document.body || document.getElementById('edu-offline-notice')) return;
@@ -13,7 +14,8 @@
     notice.setAttribute('role', 'status');
     var details = document.createElement('details');
     var summary = document.createElement('summary');
-    summary.textContent = 'Εκτός σύνδεσης · Αποθηκευμένη έκδοση';
+    var stamp = snapshot && Number(snapshot.content);
+    summary.textContent = stamp ? 'Αποθηκευμένο αντίγραφο · ' + new Date(stamp).toLocaleString('el-GR', {dateStyle:'short',timeStyle:'short'}) : 'Εκτός σύνδεσης · Αποθηκευμένη έκδοση';
     var body = document.createElement('p');
     body.textContent = 'Οι εγκύκλιοι, οι προθεσμίες και οι προϋποθέσεις μπορεί να έχουν αλλάξει. Ελέγξτε τις επίσημες πηγές όταν συνδεθείτε. Ορισμένες λειτουργίες απαιτούν Internet.';
     details.appendChild(summary);

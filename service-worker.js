@@ -1,8 +1,10 @@
 /* Educational Tools — public offline snapshots, no authenticated/server data. */
 'use strict';
-importScripts('assets/offline-registry.js');
-
-const REVISION = '3.22.228';
+importScripts('version.js', 'assets/offline-registry.js');
+const REVISION = self.EDU_OFFLINE_REGISTRY.version;
+if (typeof REVISION !== 'string' || !/^\d+\.\d+\.\d+$/.test(REVISION) || REVISION !== self.EDU_TOOLS_VERSION) {
+  throw new Error('Invalid release metadata');
+}
 const STATIC_PREFIX = 'edu-tools-static-';
 const PAGE_PREFIX = 'edu-tools-pages-';
 const CACHE_NAME = STATIC_PREFIX + REVISION;
@@ -84,6 +86,7 @@ async function savePublicPage(name) {
     throw new Error('Μη αποθηκεύσιμη απάντηση');
   }
   const html = await response.clone().text();
+  if (!completePage(html, REVISION)) throw new Error('Ελλιπής σελίδα ή διαφορετική έκδοση');
   // Avoid caching an error/login/redirect destination in place of a tool page.
   if (new URL(response.url).pathname !== new URL(url).pathname) {
     throw new Error('Ανακατεύθυνση σε άλλη σελίδα');
@@ -101,17 +104,69 @@ async function savePublicPage(name) {
   if (missing.length) throw new Error('Λείπουν ' + missing.length + ' εξαρτήσεις');
   // Commit page only when its immediate same-origin JS/CSS dependencies exist.
   const pageCache = await caches.open(PAGE_CACHE);
-  await pageCache.put(url, response);
+  await pageCache.put(url, htmlResponse(response, html, Date.now()));
+  return true;
 }
 
+function completePage(html, version) {
+  return /<body\b/i.test(html) && /<\/html>\s*$/i.test(html) &&
+    html.includes('class="edu-tools-global-footer" data-version="' + version + '"') &&
+    /<\/footer>/i.test(html);
+}
+function htmlResponse(original, html, timestamp) {
+  const headers = new Headers(original.headers);
+  for (const key of ['content-length','content-encoding','transfer-encoding','etag']) headers.delete(key);
+  headers.set('Content-Type','text/html; charset=utf-8');
+  if (timestamp) headers.set('X-Edu-Saved',String(timestamp));
+  return new Response(html, {headers});
+}
+async function older(prefix) {
+  return (await caches.keys()).filter(k => k.startsWith(prefix) &&
+    /^\d+\.\d+\.\d+$/.test(k.slice(prefix.length)) && k !== prefix + REVISION).reverse();
+}
+async function offlinePage(name) {
+  for (const key of [PAGE_CACHE, ...await older(PAGE_PREFIX)]) {
+    const saved = await (await caches.open(key)).match(pageURL(name));
+    if (!saved) continue;
+    const html = await saved.text();
+    const version = key.slice(PAGE_PREFIX.length);
+    if (!completePage(html, version)) continue;
+    const stamp = Number(saved.headers.get('X-Edu-Saved')) || 0;
+    const info = '<meta name="edu-snapshot" content="' + stamp + '">';
+    const warning = key === PAGE_CACHE ? '' : '<aside role="status" style="background:#fff0c2;color:#513a02;padding:10px;text-align:center">Παλαιότερο αντίγραφο ' + version + ' · Ενημέρωσε τις αποθηκευμένες σελίδες όταν συνδεθείς.</aside>';
+    return htmlResponse(saved, html.replace(/<\/head>/i, info + '</head>').replace(/<body\b[^>]*>/i, '$&' + warning));
+  }
+  return Response.error();
+}
+async function offlineAsset(request, cache) {
+  const current = await cache.match(request);
+  if (current) return current;
+  for (const key of await older(STATIC_PREFIX)) {
+    const saved = await (await caches.open(key)).match(request);
+    if (saved) return saved;
+  }
+  return Response.error();
+}
 async function status() {
   const cache = await caches.open(PAGE_CACHE);
-  const saved = [];
+  const saved = [], previous = new Set();
+  let oldest = Infinity;
   for (const name of publicPages) {
-    if (await cache.match(pageURL(name))) saved.push(name);
+    const response = await cache.match(pageURL(name));
+    if (response) {
+      saved.push(name);
+      oldest = Math.min(oldest, Number(response.headers.get('X-Edu-Saved')) || 0);
+    }
+  }
+  for (const key of await older(PAGE_PREFIX)) {
+    const prior = await caches.open(key);
+    for (const req of await prior.keys()) {
+      const name = scopedName(new URL(req.url));
+      if (publicPages.has(name) && !saved.includes(name)) previous.add(name);
+    }
   }
   return {type: 'EDU_OFFLINE_STATUS', revision: REVISION,
-    saved: saved, total: publicPages.size,
+    previous: previous.size, oldest: Number.isFinite(oldest) ? oldest : null, saved: saved, total: publicPages.size,
     excluded: self.EDU_OFFLINE_REGISTRY.excluded};
 }
 async function notify(client, data) {
@@ -129,6 +184,12 @@ async function prefetchAll(client) {
     await notify(client, {type:'EDU_OFFLINE_PROGRESS', done:completed,
       total:names.length, failed:failed, current:name});
   }
+  // A partial refresh must never destroy the last complete set.
+  if (!failed && (await status()).saved.length === publicPages.size) {
+    for (const prefix of [PAGE_PREFIX, STATIC_PREFIX]) {
+      for (const key of await older(prefix)) await caches.delete(key);
+    }
+  }
   await notify(client, {type:'EDU_OFFLINE_FINISHED', done:completed,
     total:names.length, failed:failed, errors:errors.slice(0,10)});
   await notify(client, await status());
@@ -138,13 +199,7 @@ self.addEventListener('install', function (event) {
   self.skipWaiting();
 });
 self.addEventListener('activate', function (event) {
-  event.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.map(function (key) {
-      if ((key.startsWith(STATIC_PREFIX) && key !== CACHE_NAME) ||
-          (key.startsWith(PAGE_PREFIX) && key !== PAGE_CACHE)) return caches.delete(key);
-      return Promise.resolve();
-    }));
-  }).then(function () { return self.clients.claim(); }));
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('message', function (event) {
@@ -173,6 +228,9 @@ self.addEventListener('fetch', function (event) {
       // A comparison deep link is still a public read-only page: snapshot
       // its canonical URL so that a later offline reload works with ?leave=.
       // Other query-bearing responses remain network-only by default.
+      if (response && response.status >= 500) {
+        return offlinePage(rel).then(saved => saved.type === 'error' ? response : saved);
+      }
       if (response && response.ok && (!url.search || (rel === 'adeies-sygkrisi.php' && allowedPageQuery(rel, url)))) {
         event.waitUntil(savePublicPage(rel).then(function () {
           if (transferPair.indexOf(rel) !== -1) {
@@ -182,11 +240,7 @@ self.addEventListener('fetch', function (event) {
       }
       return response;
     }).catch(function () {
-      return caches.open(PAGE_CACHE).then(function (cache) {
-        return cache.match(pageURL(rel)).then(function (saved) {
-          return saved || Response.error();
-        });
-      });
+      return offlinePage(rel);
     }));
     return;
   }
@@ -201,7 +255,7 @@ self.addEventListener('fetch', function (event) {
       }
       return response;
     }).catch(function () {
-      return cache.match(request).then(function (saved) { return saved || Response.error(); });
+      return offlineAsset(request, cache);
     });
   }));
 });
