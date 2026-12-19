@@ -1,10 +1,11 @@
 <?php
-// Independent of the shared header so a broken include can be diagnosed.
+// Diagnostics use shared navigation when it renders safely, with independent fallbacks.
 if (function_exists('ini_set')) ini_set('display_errors','0');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 function escRelease($s){return htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 $history=[
+'3.23.1'=>['Κοινή εμφάνιση εκδόσεων','Η σελίδα εκδόσεων απέκτησε την κοινή κεφαλίδα και το κοινό υποσέλιδο. Αν κάποια από τις εξαρτήσεις τους παρουσιάσει σφάλμα, διατηρεί απλή πλοήγηση και εμφανίζει το αποτέλεσμα του ελέγχου.'],
 '3.23.0'=>['Ιστορικό και έλεγχος λειτουργίας','Ο αριθμός έκδοσης στο υποσέλιδο ανοίγει αυτή τη σελίδα. Μπορείς να ελέγξεις την εγκατάσταση και τα αποθηκευμένα αντίγραφα στη συσκευή σου.'],
 '3.22.229'=>['Εργαλεία εκτός σύνδεσης και ημερολόγιο','Τα παλιότερα αντίγραφα διατηρούνται μέχρι να ολοκληρωθεί η ανανέωση. Στους διαγωνισμούς επιλέγεις υπενθυμίσεις 7 ή 1 ημέρα πριν, και τις δύο ή καμία.'],
 '3.22.228'=>['Πηγές και μεταθέσεις','Έξι στοχευμένοι έλεγχοι πηγών και χωριστή παρουσίαση των προθεσμιών ανάκλησης ανά βαθμίδα.'],
@@ -76,25 +77,104 @@ checkRelease('Στατιστικά · δυνατότητα εγγραφής',fun
  $file=$dir.'/'.date('Y-m').'.php';
  return is_dir($dir)&&is_writable($dir)&&(!file_exists($file)||(is_file($file)&&is_writable($file)));
 });
+// Buffer each shared fragment separately. A failed include must not leave
+// partially emitted markup or prevent the diagnostic report from rendering.
+function releaseFragment($file, $marker, $endMarker = '') {
+ $path=__DIR__.'/includes/'.$file;
+ if(!is_readable($path)||!filesize($path))return null;
+ $level=ob_get_level();
+ ob_start();
+ try {
+  require $path;
+  $html=ob_get_clean();
+  if(!empty($eduHeaderIssues)||strpos($html,$marker)===false||
+     ($endMarker!==''&&strpos($html,$endMarker)===false))return null;
+  return $html;
+ } catch(Throwable $e) {
+  while(ob_get_level()>$level)ob_end_clean();
+  if(function_exists('error_log'))error_log('[edu-release] Shared fragment failed: '.$file);
+  return null;
+ }
+}
+$sharedCss=function_exists('edu_asset_url')&&is_readable(__DIR__.'/assets/common.css')&&filesize(__DIR__.'/assets/common.css');
+$releaseHead=$sharedCss?releaseFragment('head-pwa.php','rel="manifest"'):null;
+$releaseHeader=$sharedCss?releaseFragment('header.php','class="edu-tools-global-header"','</header>'):null;
+$releaseFooter=$sharedCss?releaseFragment('footer.php','class="edu-tools-global-footer"','</footer>'):null;
+if(!$sharedCss||$releaseHead===null||$releaseHeader===null||$releaseFooter===null){
+ $checks['Κοινά αρχεία εμφάνισης']=false;
+}
 $bad=count(array_filter($checks,function($v){return $v===false;}));
 ?>
 <!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Εκδόσεις και έλεγχος λειτουργίας | Εργαλειοθήκη Εκπαιδευτικού</title>
+<?php if($releaseHead!==null)echo $releaseHead; ?>
+<?php if($sharedCss): ?><link rel="stylesheet" href="<?=escRelease(edu_asset_url('assets/common.css'))?>"><?php endif; ?>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#16344d;background:#f3f7fa;font:16px/1.55 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:28px 16px}a{color:#145398}header{background:#12385b;color:white;border-radius:20px;padding:24px;margin:18px 0}header span{color:#a7f3e5;font-weight:bold}h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:8px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:4px 0}p{margin:6px 0}section{background:white;border:1px solid #d6e1ea;border-radius:18px;padding:20px;align-self:start}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}article,.row{border-top:1px solid #dce5eb;padding:12px 0}article p,small{font-size:14px;color:#415b70}b{color:#006a59}.row{display:flex;justify-content:space-between;gap:10px;font-size:14px}.row b{text-align:right}.warn{color:#973b08}button{border:none;background:#15549b;color:white;border-radius:10px;padding:12px;font:inherit;cursor:pointer;margin:8px 2px}button+button{background:#e8f0fa;color:#143b63}#device{background:#edf5fc;padding:12px;border-radius:10px;font-size:14px}a:focus-visible,button:focus-visible{outline:3px solid orange}@media(max-width:760px){.grid{grid-template-columns:1fr}section{padding:16px}}@media print{button,main>a{display:none}.grid{display:block}}
+*{box-sizing:border-box}
+body.edu-page-releases{margin:0;color:#16344d;background:#f3f7fa;font:16px/1.55 Arial,Helvetica,sans-serif}
+.release-page{max-width:1060px;margin:0 auto;padding:0 16px 24px}
+.release-page a,.release-fallback-nav a,.release-fallback-footer a{color:#145398}
+.release-hero{background:linear-gradient(135deg,#173b7a,#1f6feb);color:#fff;border-radius:18px;padding:28px;margin:18px 0;box-shadow:0 6px 20px rgba(28,39,55,.10)}
+.release-hero span{display:inline-block;color:#dbeafe;font-weight:bold}
+.release-hero h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:8px 0;color:#fff}
+.release-hero p{color:#e9f1ff}
+.release-page h2{font-size:21px;margin:0 0 12px}
+.release-page h3{font-size:16px;margin:4px 0}
+.release-page p{margin:6px 0}
+.release-page .release-card{background:white;border:1px solid #d6e1ea;border-radius:18px;padding:20px;align-self:start;min-width:0}
+.release-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.release-page article,.release-row{border-top:1px solid #dce5eb;padding:12px 0}
+.release-page article p,.release-page small{font-size:14px;color:#415b70}
+.release-page b{color:#006a59}
+.release-row{display:flex;justify-content:space-between;gap:12px;font-size:14px;align-items:flex-start}
+.release-row span{min-width:0}
+.release-row b{text-align:right;max-width:48%;overflow-wrap:anywhere}
+.release-page .warn{color:#973b08}
+.release-page button{border:none;background:#15549b;color:white;border-radius:10px;padding:12px;font:inherit;cursor:pointer;margin:8px 2px}
+.release-page button+button{background:#e8f0fa;color:#143b63}
+#device{background:#edf5fc;padding:12px;border-radius:10px;font-size:14px}
+.release-page a:focus-visible,.release-page button:focus-visible,.release-fallback-nav a:focus-visible{outline:3px solid orange}
+.release-fallback-nav,.release-fallback-footer{max-width:1180px;margin:14px auto;padding:14px 16px;border:1px solid #d6e1ea;border-radius:12px;background:#fff;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.release-fallback-nav a:first-child{font-weight:bold}
+.release-fallback-footer{justify-content:center;text-align:center}
+.release-page .release-fallback-note{margin:0 0 16px;padding:12px 15px;border:1px solid #f1d0a6;border-radius:10px;background:#fff4df;color:#794313}
+@media(max-width:760px){.release-grid{grid-template-columns:minmax(0,1fr)}.release-page .release-card{padding:16px}.release-hero{padding:20px}.release-page{padding-inline:10px}}
+@media print{.release-page button,.release-fallback-nav,.edu-tools-global-header{display:none}.release-grid{display:block}}
 </style></head>
-<body><main id="main-content"><a href="ergaleia.php">← Εργαλειοθήκη Εκπαιδευτικού</a>
-<header><span>Έκδοση <?=escRelease($ver)?></span><h1>Εκδόσεις και έλεγχος λειτουργίας</h1><p>Δες τι άλλαξε και έλεγξε αν λειτουργούν τα βασικά μέρη της εφαρμογής.</p></header>
-<div class="grid"><section><h2>Έλεγχος λειτουργίας</h2><div id="report">
+<body class="edu-ui edu-calc-standard edu-page-releases">
+<?php if($releaseHeader!==null): echo $releaseHeader; else: ?>
+<nav class="release-fallback-nav" aria-label="Βασική πλοήγηση">
+ <a href="ergaleia.php">← Εργαλειοθήκη Εκπαιδευτικού</a>
+ <a href="ergaleia.php#tools-directory">Όλα τα εργαλεία</a>
+ <a href="prothesmies.php">Προθεσμίες</a>
+</nav>
+<?php endif; ?>
+<main id="main-content" class="release-page" tabindex="-1">
+<section class="release-hero"><span>Έκδοση <?=escRelease($ver)?></span><h1>Εκδόσεις και έλεγχος λειτουργίας</h1><p>Δες τι άλλαξε και έλεγξε αν λειτουργούν τα βασικά μέρη της εφαρμογής.</p></section>
+<?php if($releaseHead===null||$releaseHeader===null||$releaseFooter===null): ?>
+<p class="release-fallback-note" role="status">Ορισμένα κοινά στοιχεία εμφάνισης δεν φορτώθηκαν. Ο διαγνωστικός έλεγχος παραμένει διαθέσιμος.</p>
+<?php endif; ?>
+<div class="release-grid"><section class="release-card"><h2>Έλεγχος λειτουργίας</h2><div id="report">
 <strong class="<?=$bad?'warn':''?>"><?=count($checks)-$bad?> από <?=count($checks)?> έλεγχοι εγκατάστασης επιτυχείς</strong>
 <p><small>Έκδοση <?=escRelease($ver)?> · <?=gmdate('d/m/Y H:i')?> UTC</small></p>
-<?php foreach($checks as $label=>$value):?><div class="row"><span><?=escRelease($label)?></span><b class="<?=$value===false?'warn':''?>"><?=$value===false?'Χρειάζεται έλεγχο':($value===true?'ΟΚ':escRelease($value))?></b></div><?php endforeach;?>
+<?php foreach($checks as $label=>$value):?><div class="release-row"><span><?=escRelease($label)?></span><b class="<?=$value===false?'warn':''?>"><?=$value===false?'Χρειάζεται έλεγχο':($value===true?'ΟΚ':escRelease($value))?></b></div><?php endforeach;?>
 <div id="device" role="status">Ο έλεγχος της συσκευής απαιτεί JavaScript.</div></div>
 <button onclick="location.reload()">Νέος έλεγχος</button><button id="copy">Αντιγραφή αναφοράς</button><p id="result" role="status"></p>
 <small>Ο έλεγχος εξετάζει αρχεία, δομή δεδομένων και δικαιώματα εγγραφής. Δεν γράφει στατιστικά και δεν επαληθεύει τους υπολογισμούς. Η αναφορά μένει στη συσκευή σου.</small>
 <p><a href="ergaleia.php#eduOfflineHeading">Ενημέρωση αποθηκευμένων σελίδων</a></p><a href="nomiki-epikairotita.php">Μητρώο πηγών</a></section>
-<section><h2>Ιστορικό εκδόσεων</h2><small>19 Δεκεμβρίου 2026</small>
+<section class="release-card"><h2>Ιστορικό εκδόσεων</h2><small>19 Δεκεμβρίου 2026</small>
 <?php foreach($history as $num=>$item):?><article><b><?=escRelease($num)?><?=$num===$ver?' · Τρέχουσα':''?></b><h3><?=escRelease($item[0])?></h3><p><?=escRelease($item[1])?></p></article><?php endforeach;?></section></div></main>
+<?php if($releaseFooter!==null): echo $releaseFooter; else: ?>
+<footer class="release-fallback-footer">
+ <span>Μάριος Μαγιολαδίτης · Εργαλειοθήκη Εκπαιδευτικού</span>
+ <a href="nomiki-epikairotita.php">Νομική επικαιρότητα</a>
+ <a href="statistika-idiotikotita.php">Στατιστικά &amp; ιδιωτικότητα</a>
+ <span>Έκδοση <?=escRelease($ver)?></span>
+</footer>
+<?php endif; ?>
+<?php if($sharedCss&&is_readable(__DIR__.'/assets/common.js')): ?>
+<script src="<?=escRelease(edu_asset_url('assets/common.js'))?>" defer></script>
+<?php endif; ?>
 <script>
 const device=document.querySelector('#device'),sw=navigator.serviceWorker;
 let timer;
