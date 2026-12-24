@@ -1,1 +1,1 @@
-self.EDU_TOOLS_VERSION = '3.23.1';
+self.EDU_TOOLS_VERSION = '3.23.3';

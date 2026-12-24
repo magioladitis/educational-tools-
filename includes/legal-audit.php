@@ -16,6 +16,16 @@ if (!function_exists('legalAuditRegistry')) {
         if ($registry !== null) return $registry;
 
         $registry = array(
+            'eep-ebp.php' => array(
+                'status' => 'verified',
+                'last_verified' => '2026-12-25',
+                'scope' => 'Αριθμητικά κλιμάκια Παραρτημάτων Ι–IV, άρθρα 3–6 της ΥΑ 166450/ΓΔ4 (ΦΕΚ Β΄ 7608/2026), αντιπαραβολή δημοσιευμένου PDF και μεταγραφής. Οι διοικητικές αποκλίσεις δεν αυτοματοποιούνται.',
+                'review_trigger' => 'Νέα ή τροποποιητική ΥΑ ή εγκύκλιος για ΕΕΠ–ΕΒΠ.',
+                'review_after' => '2027-06-30',
+                'review_policy' => 'Εσωτερικός προληπτικός επανέλεγχος.',
+                'version' => '3.23.3',
+            ),
+
             'anatheseis-mathimaton.php' => array(
                 'status' => 'verified',
                 'last_verified' => '2026-10-07',
