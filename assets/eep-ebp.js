@@ -1,7 +1,8 @@
 (function(){
 'use strict';
 const R=window.EepEbpRules,$=id=>document.getElementById(id);
-if(!R||!$('eepApp'))return;
+const root=document.querySelector('main.eep-shell');
+if(!R||!root)return;
 const getInt=id=>{const el=$(id),v=el.value;return v!==''&&el.validity.valid&&Number.isSafeInteger(Number(v))&&Number(v)>=0?Number(v):null;};
 const check=id=>$(id).checked,fmt=v=>v===null?'—':String(v),ratio=(n,x)=>x?new Intl.NumberFormat('el-GR',{maximumFractionDigits:1}).format(n/x):'—';
 const state={rows:null,total:null,context:'',own:null};
@@ -103,7 +104,7 @@ init();
 $('eepRange').addEventListener('input',()=>{$('eepN').value=$('eepRange').value;refresh();});
 $('eepMinus').addEventListener('click',()=>{$('eepN').value=Math.max(0,(getInt('eepN')??0)-1);refresh();});
 $('eepPlus').addEventListener('click',()=>{$('eepN').value=Math.min(Number.MAX_SAFE_INTEGER,(getInt('eepN')??0)+1);refresh();});
-document.querySelectorAll('#eepApp [data-n]').forEach(b=>b.addEventListener('click',()=>{$('eepN').value=b.dataset.n;refresh();}));
+root.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{$('eepN').value=b.dataset.n;refresh();}));
 $('eepZero').addEventListener('click',()=>{Object.keys(staffEls).forEach(id=>{staffEls[id].input.value='0';staff[mode()][id]='0';});refreshGaps();});
 $('eepReset').addEventListener('click',()=>{
  $('eepMode').value='unit';$('eepSchool').value='3';$('eepProfile').value=$('eepProfileB').value='general';$('eepN').value='20';$('eepNB').value='4';
