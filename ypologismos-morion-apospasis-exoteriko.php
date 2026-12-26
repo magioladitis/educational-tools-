@@ -127,6 +127,21 @@ foreach ($abroadSpecialties as $internalCode) {
         <div id="stipendComparison" class="stipend-panel hidden" aria-live="polite"></div>
 
         <?php calculatorDisclosureStart(array(
+          'summary' => 'Το ειδικό επιμίσθιο εξωτερικού καταβάλλεται επιπλέον του κανονικού μισθού;',
+          'open' => false
+        )); ?>
+          <p><strong>Ναι.</strong> Όταν η απόσπαση προβλέπει ειδικό επιμίσθιο, αυτό καταβάλλεται επιπλέον των τακτικών αποδοχών του εκπαιδευτικού στην Ελλάδα και δεν τις αντικαθιστά. Τα ποσά επιμισθίου που εμφανίζονται στο εργαλείο δεν περιλαμβάνουν τον μισθό.</p>
+          <p>Με βάση το ισχύον από το 2026 γενικό πλαίσιο:</p>
+          <ul class="criteria-list">
+            <li><strong>1ο–3ο έτος:</strong> τακτικές αποδοχές και ειδικό επιμίσθιο.</li>
+            <li><strong>4ο–5ο έτος:</strong> τακτικές αποδοχές και ειδικό επιμίσθιο, εφόσον εγκριθεί η παράταση της απόσπασης.</li>
+            <li><strong>6ο έτος:</strong> τακτικές αποδοχές χωρίς επιμίσθιο, εφόσον εγκριθεί η παράταση.</li>
+          </ul>
+          <p>Κατ’ εξαίρεση, μπορεί να εγκριθεί περαιτέρω παράταση χωρίς επιμίσθιο, υπό τις νόμιμες προϋποθέσεις. Για ειδικές περιπτώσεις και επαναποσπάσεις ελέγχεται η αντίστοιχη διάταξη και η απόφαση απόσπασης.</p>
+          <div class="note"><strong>Νομική βάση:</strong> άρθρο 16 παρ. 3 ν. 4415/2016, όπως τροποποιήθηκε με το άρθρο 84 ν. 5291/2026 (ΦΕΚ Α΄ 49/30.03.2026), και Υ.Α. 131232/Η2 (ΦΕΚ Β΄ 6292/16.10.2026). Βλ. τους συνδέσμους στις Πηγές / Νομική βάση.</div>
+        <?php calculatorDisclosureEnd(); ?>
+
+        <?php calculatorDisclosureStart(array(
           'summary' => 'Τι θεωρείται κώλυμα στην τρέχουσα πρόσκληση;',
           'open' => true,
           'attrs' => array('data-mobile-collapsed' => 'true')
@@ -309,7 +324,7 @@ foreach ($abroadSpecialties as $internalCode) {
     <p>Στο Παράρτημα V τα ποσά αναγράφονται σε ευρώ και σημειώνεται ότι το επιμίσθιο είναι <strong>αφορολόγητο από 01-01-2012</strong> (ν. 4038/2012). Ο ισχύων Κώδικας Φορολογίας Εισοδήματος εξαιρεί επίσης το επίδομα αλλοδαπής των λοιπών δημόσιων πολιτικών υπηρεσιών από το εισόδημα μισθωτής εργασίας (άρθρο 14 παρ. 1γ ν. 4172/2013).</p>
     <p>Ως προς τις ειδικές κρατήσεις, η παλαιά εισφορά <strong>1% υπέρ ΤΠΔΥ έχει καταργηθεί</strong> με το άρθρο 84 ν. 4997/2022, ενώ η ειδική εισφορά αλληλεγγύης για την καταπολέμηση της ανεργίας <strong>2%</strong> της παρ. 2α του άρθρου 38 ν. 3986/2011 εξακολουθεί να ισχύει. Επειδή το Παράρτημα V της πρόσκλησης 2026 αναφέρει το αφορολόγητο αλλά δεν επαναλαμβάνει αναλυτικό πίνακα κρατήσεων, το εργαλείο εμφανίζει το 98% ως <strong>ενδεικτικό ποσό μετά τη νόμιμη κράτηση 2%</strong> και όχι ως δεσμευτική εκκαθάριση μισθοδοσίας.</p>
     <p>Το «ενδεικτικό 12μηνο» είναι απλός πολλαπλασιασμός του μηνιαίου ποσού × 12. Τυχόν φορολογικές υποχρεώσεις στη χώρα υποδοχής, τραπεζικά έξοδα ή άλλες προσωπικές/τοπικές επιβαρύνσεις δεν περιλαμβάνονται.</p>
-    <?php sourceCardLinksStart(); ?><?php sourceCardLink('https://www.minedu.gov.gr/news/63949-30-01-26-prosklisi-ekdilosis-endiaferontos-ekpaideftikon-gia-apospasi-sto-eksoteriko-apo-to-sxoliko-etos-2026-2027-kai-apo-to-etos-2027-notiou-imisfairiou', 'Επίσημη ανακοίνωση ΥΠΑΙΘΑ'); ?><?php sourceCardLink('https://www.minedu.gov.gr/publications/docs2026/9%CE%975%CE%9F46%CE%9D%CE%9A%CE%A0%CE%94-%CE%9B91_%CE%A0%CE%A1%CE%9F%CE%A3%CE%9A%CE%9B%CE%97%CE%A3%CE%97_%CE%95%CE%9D%CE%94%CE%99%CE%91%CE%A6%CE%95%CE%A1%CE%9F%CE%9D%CE%A4%CE%9F%CE%A3_%CE%93%CE%99%CE%91_%CE%A3%CE%A7_%CE%95%CE%A4%CE%9F%CE%A3_2026-2027-%CE%9D.%CE%97_2027.pdf', 'Πρόσκληση — Παράρτημα V (PDF)'); ?><?php sourceCardLink('https://elib.aade.gr/elib/printview?d=%2Fgr%2Fact%2F2013%2F4172%2Fmain%2Fsec%2F1%2Fpart%2F6%2Fart%2F67%2F', 'ΚΦΕ — άρθρο 14 παρ. 1γ'); ?><?php sourceCardLink('https://www.efka.gov.gr/el/menoy/sychnes-eroteseis/asphalisi-eisphores/asphalismenoi/misthotoi-demosioy-tomea/epistrophe-achreostetos-katabletheison-eisphoron/epistrophe-tes-eidikes-eisphoras-1-yper-tpdy', 'e-ΕΦΚΑ — κατάργηση 1% ΤΠΔΥ'); ?><?php sourceCardLink('https://www.e-nomothesia.gr/kat-oikonomia/n-3986-2011.html', 'ν. 3986/2011 — άρθρο 38'); ?><?php sourceCardLinksEnd(); ?>
+    <?php sourceCardLinksStart(); ?><?php sourceCardLink('https://api.et.gr/apiFEK/1/2026/49/pdf#page=49', 'ν. 5291/2026 — άρθρο 84 (ΦΕΚ Α΄ 49)'); ?><?php sourceCardLink('https://www.takisroumpis.gr/wp-content/uploads/2026/10/%CE%A6%CE%95%CE%9A-6292_2026.pdf#page=2', 'Υ.Α. 131232/Η2 — ΦΕΚ Β΄ 6292/2026 (PDF)'); ?><?php sourceCardLink('https://www.minedu.gov.gr/news/63949-30-01-26-prosklisi-ekdilosis-endiaferontos-ekpaideftikon-gia-apospasi-sto-eksoteriko-apo-to-sxoliko-etos-2026-2027-kai-apo-to-etos-2027-notiou-imisfairiou', 'Επίσημη ανακοίνωση ΥΠΑΙΘΑ'); ?><?php sourceCardLink('https://www.minedu.gov.gr/publications/docs2026/9%CE%975%CE%9F46%CE%9D%CE%9A%CE%A0%CE%94-%CE%9B91_%CE%A0%CE%A1%CE%9F%CE%A3%CE%9A%CE%9B%CE%97%CE%A3%CE%97_%CE%95%CE%9D%CE%94%CE%99%CE%91%CE%A6%CE%95%CE%A1%CE%9F%CE%9D%CE%A4%CE%9F%CE%A3_%CE%93%CE%99%CE%91_%CE%A3%CE%A7_%CE%95%CE%A4%CE%9F%CE%A3_2026-2027-%CE%9D.%CE%97_2027.pdf', 'Πρόσκληση — Παράρτημα V (PDF)'); ?><?php sourceCardLink('https://elib.aade.gr/elib/printview?d=%2Fgr%2Fact%2F2013%2F4172%2Fmain%2Fsec%2F1%2Fpart%2F6%2Fart%2F67%2F', 'ΚΦΕ — άρθρο 14 παρ. 1γ'); ?><?php sourceCardLink('https://www.efka.gov.gr/el/menoy/sychnes-eroteseis/asphalisi-eisphores/asphalismenoi/misthotoi-demosioy-tomea/epistrophe-achreostetos-katabletheison-eisphoron/epistrophe-tes-eidikes-eisphoras-1-yper-tpdy', 'e-ΕΦΚΑ — κατάργηση 1% ΤΠΔΥ'); ?><?php sourceCardLink('https://www.e-nomothesia.gr/kat-oikonomia/n-3986-2011.html', 'ν. 3986/2011 — άρθρο 38'); ?><?php sourceCardLinksEnd(); ?>
     <?php sourceCardDisclaimerStart(); ?>Το εργαλείο αφορά τις ελληνόγλωσσες εκπαιδευτικές μονάδες εξωτερικού και δεν υποκαθιστά τον έλεγχο της πρόσκλησης, της μισθοδοτικής εκκαθάρισης και των ειδικών τοπικών προϋποθέσεων.<?php sourceCardDisclaimerEnd(); ?>
   <?php sourceCardEnd(); ?>
 
