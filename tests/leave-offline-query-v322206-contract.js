@@ -12,10 +12,12 @@ async function testServiceWorker() {
   const handlers = {};
   const saved = new Map();
   let networkOnline = false;
+  const version=fs.readFileSync(path.join(root,'version.js'),'utf8').match(/'([0-9.]+)'/)[1];
+  const html='<html><head></head><body>public leave snapshot<footer class="edu-tools-global-footer" data-version="'+version+'"></footer></body></html>';
   const fakeCache = {match: async (key) => saved.get(String(key))?.clone(),
     put: async (key, value) => saved.set(String(key), value)};
   const context = {
-    URL, Set, Promise, Array, Request, Response,
+    URL, Set, Promise, Array, Request, Response, Headers,
     caches: {open: async () => fakeCache, keys: async () => []},
     self: {registration: {scope: prefix},
       addEventListener: (type, fn) => {handlers[type] = fn;},
@@ -23,20 +25,20 @@ async function testServiceWorker() {
     fetch: async (req) => {
       if (!networkOnline) throw new Error('offline');
       const target = typeof req === 'string' ? req : req.url;
-      const resp = new Response('<html>public leave snapshot</html>', {
+      const resp = new Response(html, {
         status:200,headers:{'content-type':'text/html'}});
       // Model the same-origin, browser-fetched response fields.
       Object.defineProperties(resp, {type:{value:'basic'},url:{value:target}});
       return resp;
     },
-    importScripts: (file) => vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox)
+    importScripts: (...files) => files.forEach(file=>vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox))
   };
   const sandbox = vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'), sandbox);
 
   const leavePages = ['adeies-ekpaideutikon.php','adeies-monimon.php','adeies-anapliroton.php','adeies-sygkrisi.php'];
   for (const name of leavePages) {
-    saved.set(prefix + name, new Response('<html>public leave snapshot</html>', {
+    saved.set(prefix + name, new Response(html, {
       status: 200, headers: {'content-type': 'text/html'}}));
   }
   async function go(relative, expected) {

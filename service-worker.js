@@ -24,6 +24,8 @@ function scopedName(url) {
 }
 function allowedAsset(url) {
   const rel = scopedName(url);
+  // The explicitly public downloadable contact card is safe offline.
+  if (rel === 'assets/contact-marios.vcf') return true;
   return !!rel && staticExt.test(url.pathname) &&
     (rel.startsWith('assets/') || rel.startsWith('includes/') ||
       rel === 'favicon.ico' || rel === 'manifest.webmanifest');
@@ -219,7 +221,7 @@ self.addEventListener('fetch', function (event) {
   const rel = scopedName(url);
   if (rel === null) return;
 
-  if (request.mode === 'navigate') {
+  if (request.mode === 'navigate' && rel !== 'assets/contact-marios.vcf') {
     // Only explicitly whitelisted public pages and presentation-only query
     // strings. Offline responses always come from the canonical base URL.
     if (!publicPages.has(rel) || !allowedPageQuery(rel, url)) return;

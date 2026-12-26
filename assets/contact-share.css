@@ -1,0 +1,23 @@
+/* Contact/share, aligned with the common calculator visual system. */
+.edu-contact-page .edu-contact-card {display:grid;grid-template-columns:minmax(0,1fr) 216px;align-items:center;gap:28px;scroll-margin-top:22px;margin-bottom:18px}
+.edu-contact-content {min-width:0}
+.edu-contact-content h2 {margin-top:0}
+.edu-contact-content p {line-height:1.55}
+.edu-contact-author {font-size:17px;font-weight:700;margin:8px 0}
+.edu-contact-author span {font-weight:500;color:var(--edu-muted)}
+.edu-contact-actions,.edu-share-grid {display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.edu-contact-page .edu-contact-button {display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;min-height:44px;padding:10px 15px;margin:0;border:1px solid var(--edu-border-strong);border-radius:var(--edu-radius-sm);background:var(--edu-surface);color:var(--edu-primary-dark);font:inherit;font-weight:700;font-size:14px;line-height:1.3;text-align:center;text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
+.edu-contact-page .edu-contact-button:hover {background:var(--edu-primary-soft);text-decoration:none}
+.edu-contact-page .edu-contact-primary {background:var(--edu-primary);color:white;border-color:var(--edu-primary)}
+.edu-contact-page .edu-contact-primary:hover {background:var(--edu-primary-dark);color:white}
+.edu-contact-page .edu-contact-button:focus-visible {outline:3px solid var(--edu-primary);outline-offset:3px}
+.edu-contact-page [hidden] {display:none!important}
+.edu-contact-qr {margin:0;text-align:center;align-self:center;justify-self:center;max-width:100%}
+.edu-contact-qr img {display:block;width:200px;height:200px;max-width:100%;object-fit:contain;background:white;margin:auto;border:1px solid var(--edu-border);border-radius:12px}
+.edu-contact-qr figcaption,.edu-contact-caption {color:var(--edu-muted);font-size:13px;line-height:1.5;margin:10px 0 0}
+.edu-contact-page .edu-share-label {margin-top:14px}
+.edu-contact-page .edu-share-url {min-width:0;max-width:100%;font-size:14px;background:var(--edu-surface-soft)}
+.edu-share-status {color:var(--edu-success);font-size:13px;font-weight:700;margin:6px 0;min-height:0}
+.edu-share-status:empty {display:none}
+@media(max-width:700px){.edu-contact-page .edu-contact-card {grid-template-columns:1fr;gap:18px}.edu-contact-qr {justify-self:center}}
+@media(max-width:420px){.edu-contact-actions .edu-contact-button {width:100%}.edu-contact-page .edu-share-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}

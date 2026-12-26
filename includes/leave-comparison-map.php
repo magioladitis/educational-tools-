@@ -25,5 +25,5 @@ return array(
     array('id' => 'meiwmeno-anatrofis', 'title' => 'Μειωμένο διδακτικό ωράριο για ανατροφή τέκνου', 'permanent' => 'meiwmeno-anatrofis', 'substitute' => 'meiwmeno-anatrofis'),
     array('id' => 'monogoneas', 'title' => 'Άδεια μονογονέα', 'permanent' => 'monogoneas-2026', 'substitute' => 'monogoneiki'),
     array('id' => 'astheneia-teknou', 'title' => 'Άδεια ασθένειας τέκνου', 'permanent' => 'astheneia-teknou', 'substitute' => 'astheneia-teknou'),
-    array('id' => 'sxoliki-epidosi', 'title' => 'Άδεια παρακολούθησης σχολικής επίδοσης τέκνων', 'permanent' => 'sxoliki-epidosi', 'substitute' => 'sxoliki-epidosi'),
+    array('id' => 'sxoliki-epidosi', 'title' => 'Άδεια παρακολούθησης σχολικής επίδοσης τέκνων / συναντήσεων με φορείς', 'permanent' => 'sxoliki-epidosi', 'substitute' => 'sxoliki-epidosi'),
 );

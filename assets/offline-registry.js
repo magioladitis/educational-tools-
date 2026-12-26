@@ -12,6 +12,7 @@ self.EDU_OFFLINE_REGISTRY = Object.freeze({
     "adeies-anapliroton.php",
     "adeies-sygkrisi.php",
     "nomiki-epikairotita.php",
+    "epikoinonia.php",
     "eep-ebp.php",
     "diagonismoi.php",
     "exaskisi-pistopoiisis-b1-tpe.php",

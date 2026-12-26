@@ -143,13 +143,18 @@ echo '<!-- edu-header-v2: ' . ($eduHeaderIssues ? implode(', ', $eduHeaderIssues
             <?php if ($eduCurrentToolHref !== '' || $eduCurrentPage === 'ergaleia.php' || $eduCurrentPage === 'prothesmies.php') { ?>
             <button type="button" class="edu-tools-menu-action" data-edu-share>
               <span class="edu-tools-menu-action__icon" aria-hidden="true">↗</span>
-              <span>Κοινοποίηση</span>
+              <span>Γρήγορη κοινοποίηση σελίδας</span>
             </button>
             <?php } ?>
             <button type="button" class="edu-tools-menu-action" data-edu-install>
               <span class="edu-tools-menu-action__icon" aria-hidden="true">＋</span>
               <span>Εγκατάσταση στο κινητό</span>
             </button>
+          </div>
+          <div class="edu-tools-global-menu__section" aria-label="Επικοινωνία και κοινοποίηση">
+            <span class="edu-tools-global-menu__heading">Επικοινωνία &amp; κοινοποίηση</span>
+            <a class="edu-tools-menu-action edu-tools-menu-link" href="epikoinonia.php#contact"><span class="edu-tools-menu-action__icon" aria-hidden="true">✉</span><span>Επικοινωνία</span></a>
+            <a class="edu-tools-menu-action edu-tools-menu-link" href="epikoinonia.php#share"><span class="edu-tools-menu-action__icon" aria-hidden="true">↗</span><span>Κοινοποίηση Εργαλειοθήκης</span></a>
           </div>
           <div class="edu-tools-global-menu__section edu-tools-global-menu__section--categories" aria-label="Κατηγορίες">
             <span class="edu-tools-global-menu__heading">Κατηγορίες</span>

@@ -25,6 +25,14 @@ $substituteLeaveCount = count($substituteGuide['leaves'] ?? array());
   <p class="intro">Επίλεξε την κατηγορία προσωπικού για να δεις τις άδειες που σε αφορούν ή άνοιξε τη <strong>σύγκριση Μόνιμου ↔ Αναπληρωτή / ΙΔΟΧ</strong>, με διάρκεια, προϋποθέσεις, αποδοχές, πραγματική υπηρεσία και επίσημες πηγές.</p>
 </section>
 
+<details class="leave-update-note" open>
+  <summary>Νέα ενημέρωση 26/12/2026 — Ν. 5371/2026, άρθρο 108</summary>
+  <div class="leave-update-note__body">
+    <p>Τροποποιήθηκαν οι διευκολύνσεις ανατροφής και σχολικής επίδοσης / συναντήσεων με φορείς. Ισχύουν από 18/09/2026. Δείτε τις ενημερωμένες κάρτες και τη χωριστή επισήμανση για ΙΔΟΧ.</p>
+    <p><a href="https://api.et.gr/apiFEK/1/2026/221/pdf#page=66" target="_blank" rel="noopener noreferrer">Επίσημο ΦΕΚ Α΄ 221/23-12-2026 ↗</a></p>
+  </div>
+</details>
+
 <section class="leave-hub" aria-labelledby="leaveHubTitle">
   <span class="section-kicker">ΕΠΙΛΟΓΗ ΚΑΤΗΓΟΡΙΑΣ</span>
   <h2 id="leaveHubTitle">Ποιο καθεστώς σε αφορά;</h2>

@@ -226,6 +226,10 @@ body.edu-ui ::selection {
   top: calc(100% + 7px);
   right: 0;
   width: min(330px, calc(100vw - 28px));
+  max-height: calc(100vh - 92px);
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px;
   border: 1px solid var(--edu-border);
   border-radius: 12px;
@@ -243,6 +247,8 @@ body.edu-ui ::selection {
   font-weight: 700;
   line-height: 1.35;
 }
+
+.edu-tools-global-menu__panel a.edu-tools-menu-link {display:flex;align-items:center;gap:9px;min-height:44px;}
 
 .edu-tools-global-menu__panel a:hover {
   background: var(--edu-primary-soft);

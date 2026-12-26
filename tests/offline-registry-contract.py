@@ -7,7 +7,7 @@ entries=re.findall(r"'href'\s*=>\s*'([^']+)'",(root/'includes/tools-catalog.php'
 registry=(root/'assets/offline-registry.js').read_text()
 public=json.loads(re.search(r'pages: Object.freeze\((\[.*?\])\),',registry,re.S).group(1))
 excluded=json.loads(re.search(r'excluded: Object.freeze\((\{.*?\})\)',registry,re.S).group(1))
-assert len(entries)==38 and len(set(entries))==len(entries)
+assert len(entries)==43 and len(set(entries))==len(entries)
 assert set(entries) - set(public) == set(excluded), 'catalog mismatch'
 assert not set(public)&set(excluded)
 assert all((root/name).is_file() for name in public)
@@ -16,7 +16,8 @@ assert 'kena-sxoleion-login.php' not in public
 assert 'ypologismos-didaktikon-anagkon.php' not in public
 assert 'kena-sxoleion-admin.php' not in public
 assert 'analytics-collect.php' not in public
-assert len(public)==43
+assert 'epikoinonia.php' in public
+assert len(public)==49 and len(set(public))==49
 worker=(root/'service-worker.js').read_text()
 assert 'request.method !== \'GET\'' in worker
 assert 'request.mode === \'navigate\'' in worker
@@ -24,4 +25,4 @@ assert 'credentials: \'omit\'' in worker
 assert 'private|no-store' in worker
 assert "X-Edu-Offline-Prefetch" in worker
 assert "publicPages.has(rel)" in worker
-print('PASS: 38 catalog entries, 43 public snapshots, 2 intentional exclusions and security gates.')
+print('PASS: 43 catalog entries, 49 public snapshots, 2 intentional exclusions and security gates.')

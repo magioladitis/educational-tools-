@@ -19,6 +19,12 @@ if (!defined('EDU_TOOLS_AUTHOR')) {
 if (!defined('EDU_TOOLS_AUTHOR_ROLES')) {
     define('EDU_TOOLS_AUTHOR_ROLES', 'ΠΕ03, ΠΕ86');
 }
+if (!defined('EDU_TOOLS_CONTACT_EMAIL')) {
+    define('EDU_TOOLS_CONTACT_EMAIL', 'magioladitis@gmail.com');
+}
+if (!defined('EDU_TOOLS_PUBLIC_URL')) {
+    define('EDU_TOOLS_PUBLIC_URL', 'https://mmagiolad.sites.sch.gr/ergaleia.php');
+}
 if (!defined('EDU_TOOLS_YEAR')) {
     define('EDU_TOOLS_YEAR', '2026');
 }

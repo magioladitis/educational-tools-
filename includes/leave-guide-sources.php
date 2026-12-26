@@ -5,6 +5,8 @@
  * guides never drift apart when a source URL is corrected.
  */
 return array(
+    'n5371_2026_art108' => array('label' => 'Εθνικό Τυπογραφείο — Ν. 5371/2026, άρθρο 108 · ΦΕΚ Α΄ 221/23-12-2026 (σελ. 9903–9905· οι νέες ρυθμίσεις στη σελ. 9904)', 'url' => 'https://api.et.gr/apiFEK/1/2026/221/pdf#page=66'),
+    'n5371_2026_effective' => array('label' => 'Εθνικό Τυπογραφείο — Ν. 5371/2026 άρθρο 176 παρ. 8 (ισχύς από 18-09-2026)', 'url' => 'https://api.et.gr/apiFEK/1/2026/221/pdf#page=116'),
     'ypes_elected_municipal_2026' => array('label' => 'ΥΠΕΣ — Δήμοι · Εγκύκλιος 10/2026 · 36761/01-07-2026', 'url' => 'https://www.ypes.gr/wp-content/uploads/2026/07/eggr36761-egk10-20260701.pdf'),
     'ypes_elected_regional_2026' => array('label' => 'ΥΠΕΣ — Περιφέρειες · Εγκύκλιος 11/2026 · 36852/02-07-2026', 'url' => 'https://www.ypes.gr/wp-content/uploads/2026/07/eggr36852-egk11-20260702.pdf'),
     'minedu_guide_page' => array('label' => 'ΥΠΑΙΘΑ — Άδειες Αναπληρωτών Εκπαιδευτικών (16-12-2021)', 'url' => 'https://www.minedu.gov.gr/anaplirotesp?catid=1982%3Aanaplirotes-adeies&id=51022%3A16-12-21-adeies-anapliroton-ekpaideftikon&view=article'),
