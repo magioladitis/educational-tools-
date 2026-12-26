@@ -23,7 +23,8 @@
   }
   function input(p,k,label,type,attributes='',help=''){
     const id=fieldId(p,k);
-    return '<div class="field" id="'+id+'-field"><label for="'+id+'">'+esc(label)+(help?'<small>'+esc(help)+'</small>':'')+'</label><input id="'+id+'" type="'+type+'" '+attributes+' autocomplete="off"></div>';
+    const isPercent=k==='percent';
+    return '<div class="field" id="'+id+'-field"><label for="'+id+'">'+esc(label)+(help?'<small>'+esc(help)+'</small>':'')+'</label><input id="'+id+'" type="'+type+'" '+attributes+' autocomplete="off"'+(isPercent?' data-guide-percent="true" aria-describedby="'+id+'-limit"':'')+'>'+(isPercent?'<small id="'+id+'-limit" class="guide-percent-feedback" role="status" aria-live="polite"></small>':'')+'</div>';
   }
   function check(p,k,label,on=false){
     const id=fieldId(p,k);
@@ -31,7 +32,7 @@
   }
   function grid(html){return '<div class="field-grid">'+html+'</div>';}
   function certificateFields(p,person){
-    let h=input(p,'percent','Ποσοστό αναπηρίας (%)','number','min="0" max="100" step="any" inputmode="decimal"');
+    let h=input(p,'percent','Ποσοστό αναπηρίας (%)','number','min="0" max="100" step="any" inputmode="decimal"','Από 0% έως 100%.');
     if(person==='candidate')h+=select(p,'mental','Οφείλεται η αναπηρία, έστω και κατά ποσοστό, σε ψυχική πάθηση;');
     if(person==='spouse')h+=select(p,'marriage','Έχει συμπληρωθεί έγγαμος βίος 4 ετών στις 27/05/2026;');
     h+=select(p,'certType','Είδος πιστοποίησης αναπηρίας',[
@@ -185,8 +186,20 @@
     if(usesChildren()&&!children().length)addChild();
     updateVisibility();
   }
+  function enforcePercentLimit(el,clearMessage){
+    if(!el||!el.hasAttribute('data-guide-percent'))return;
+    const before=el.value;
+    const after=engine.normalizePercentInput(before);
+    if(after!==before){
+      el.value=after;
+      text(el.id+'-limit',after==='100'?'Μέγιστο επιτρεπτό ποσοστό: 100%. Η τιμή διορθώθηκε.':'Ελάχιστο επιτρεπτό ποσοστό: 0%. Η τιμή διορθώθηκε.');
+    }else if(clearMessage){
+      text(el.id+'-limit','');
+    }
+  }
   function reset(){
     root.querySelectorAll('select,input').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value='';});
+    root.querySelectorAll('.guide-percent-feedback').forEach(e=>{e.textContent='';});
     childRows.textContent='';latest=null;updateVisibility();criterionSelect.focus();
   }
   function copyText(m){
@@ -205,8 +218,8 @@
     }catch(e){text('copyGuideStatus','Η αντιγραφή δεν επιτράπηκε από τον φυλλομετρητή. Μπορείς να επιλέξεις το κείμενο ή να το εκτυπώσεις.');}
   }
   criterionSelect.addEventListener('change',changeCriterion);
-  root.addEventListener('change',e=>{if(e.target!==criterionSelect)updateVisibility();});
-  root.addEventListener('input',e=>{if(e.target.tagName==='INPUT'&&(e.target.type==='number'||e.target.type==='date'))updateVisibility();});
+  root.addEventListener('change',e=>{if(e.target!==criterionSelect){enforcePercentLimit(e.target,false);updateVisibility();}});
+  root.addEventListener('input',e=>{if(e.target.tagName==='INPUT'&&(e.target.type==='number'||e.target.type==='date')){enforcePercentLimit(e.target,true);updateVisibility();}});
   $('addChildBtn').addEventListener('click',()=>addChild(true));
   childRows.addEventListener('click',e=>{
     const button=e.target.closest('[data-remove-child]');if(!button)return;

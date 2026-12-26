@@ -35,3 +35,6 @@ body.edu-ui.edu-calc-standard.edu-page-children-disability .guide-check {display
   .edu-page-children-disability .guide-doc-list li,.edu-page-children-disability .guide-result-row {break-inside:avoid}
   .edu-page-children-disability #result {box-shadow:none;border:0;margin:0;padding:0}
 }
+
+.edu-page-children-disability .guide-percent-feedback {display:block;color:#a22626;font-size:13px;margin-top:4px}
+.edu-page-children-disability .guide-percent-feedback:empty {display:none}

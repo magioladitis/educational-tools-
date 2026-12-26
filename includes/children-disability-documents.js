@@ -90,6 +90,14 @@
     if(c.certificateReady!=='yes')detail+=' Επιβεβαίωσε ότι διαθέτεις το απαιτούμενο αποδεικτικό.';
     return doc(type==='kepa'?'Πιστοποιητικό ΚΕΠΑ':type==='committee'?'Πιστοποιητικό αποδεκτής Ανώτατης Υγειονομικής Επιτροπής':'Αρχική και συμπληρωματική βεβαίωση ΚΕΠΑ',ready,detail);
   }
+  // Keep the user's valid decimal text and blank input intact. Clamp only
+  // out-of-range numbers entered through the guide fields, before scoring.
+  function normalizePercentInput(raw){
+    const value=String(raw==null?'':raw);
+    if(value.trim()===''||!Number.isFinite(Number(value)))return value;
+    const n=Number(value);
+    return n<0||n>100?String(global.EducationSocial.clampPercent(n)):value;
+  }
   function disabilityRule(person,c={}){
     const reasons=[],pending=[];
     const raw=c.percent;
@@ -160,5 +168,5 @@
     return {rows,declared,documented,checklist:Array.from(checklist.values()),missingGroups,
       pending:missingGroups.length>0||rows.some(r=>r.state==='pending'||r.state==='yes'&&!r.ready)};
   }
-  global.ChildrenDisabilityDocuments=Object.freeze({CYCLE,calculate,childRule,disabilityRule,certificate,familyDocs,specialDocs});
+  global.ChildrenDisabilityDocuments=Object.freeze({CYCLE,calculate,childRule,disabilityRule,normalizePercentInput,certificate,familyDocs,specialDocs});
 })(typeof window!=='undefined'?window:globalThis);

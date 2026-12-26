@@ -83,4 +83,16 @@ test('no arbitrary 20-child cap in guide; shared legacy defaults unchanged',()=>
   const r=run({criterion:'children',children:Array.from({length:21},()=>({...child}))});
   eq(r.declared.points,63);eq(S.calculate({children:21}).points,60);
 });
+test('percentage input normalizes upper and lower bounds, retains blanks and decimal text',()=>{
+  for(const [input,expected] of [['101','100'],['150','100'],['100.01','100'],['100','100'],['0','0'],['-1','0'],['67.50','67.50'],['',''],['abc','abc']]){
+    assert.equal(E.normalizePercentInput(input),expected);
+  }
+  for(const person of ['candidate','spouse','child']){
+    const r=E.disabilityRule(person,{...cert,mental:'no',marriage:'yes',percent:'101'});
+    assert.equal(r.state,'pending');assert.equal(r.percent,null);
+  }
+  const normalized=E.normalizePercentInput('120');
+  const r=run({candidate:{...cert,claim:true,mental:'no',percent:normalized}});
+  eq(r.declared.disabilityPoints,40);eq(r.documented.disabilityPoints,40);
+});
 console.log('RESULT',tests,'PASS');

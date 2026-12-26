@@ -22,6 +22,21 @@ const {chromium}=require('playwright');
     await check('candidate-claim');await page.locator('#candidate-percent').fill('80');await select('candidate-mental','no');await select('candidate-certType','kepa');await select('candidate-validity','indefinite');await select('candidate-certificateReady','yes');
     assert.equal(await page.locator('#declaredScore').innerText(),'38,00');
     assert.equal(await page.locator('#documentedScore').innerText(),'35,00');
+    // Every person uses the same bounded input, including dynamically added children.
+    await check('spouse-claim');await check('child1-disabilityClaim');
+    for(const id of ['candidate-percent','spouse-percent','child1-percent']){
+      const field=page.locator('#'+id);
+      await field.fill('120');assert.equal(await field.inputValue(),'100');
+      assert.ok((await page.locator('#'+id+'-limit').innerText()).includes('100%'));
+      await field.fill('67.5');assert.equal(await field.inputValue(),'67.5');
+      assert.equal(await page.locator('#'+id+'-limit').innerText(),'');
+      await field.fill('-5');assert.equal(await field.inputValue(),'0');
+      await field.fill('');assert.equal(await field.inputValue(),'');
+    }
+    await page.locator('#spouse-claim').uncheck();
+    await page.locator('#child1-disabilityClaim').uncheck();
+    await page.locator('#candidate-percent').fill('120');
+    assert.equal(await page.locator('#disabilityScore').innerText(),'40,00');
     await select('criterion','children');
     assert.equal(await page.locator('#declaredScore').innerText(),'6,00');
     await page.locator('[data-remove-child="child2"]').click();
