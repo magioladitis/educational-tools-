@@ -16,6 +16,7 @@ assert "'verified_history_indices' => array(0,1,2,3,4,5,6)" in entry
 assert len(re.findall(r"'url' => 'https://[^']+'", entry)) == 9
 assert 'όχι επίσημη προθεσμία' in entry
 assert "'updated_at' => '26/12/2026'" in s
-assert "'3.23.8'" in (root / 'version.js').read_text()
+version = re.search(r"EDU_TOOLS_VERSION = '(\d+\.\d+\.\d+)'", (root / 'version.js').read_text()).group(1)
+assert tuple(map(int,version.split('.'))) >= (3,23,8)
 assert "'3.23.8'=>" in (root / 'ekdoseis.php').read_text()
 print('PASS: new record, seven historical windows, source coverage, forecast qualification, release')

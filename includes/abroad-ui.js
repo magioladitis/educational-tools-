@@ -108,10 +108,10 @@
 
   const allIds = [
     'specialty','preference1','preference2','preference3','educationYears','teachingYears','blockingIssue',
-    'tableType','bilingualPosition','phd','master','secondMaster','secondDegree',
-    'countryLanguageLevel','alternativeLanguage','alternativeLanguageLevel','alternativeDifferentFromCountry',
-    'hostBilingualLevel','secondLanguageLevel','secondLanguageDistinct'
+    'phd','master','secondMaster','secondDegree',
+    ...[1,2,3].flatMap(i => ['certificateLanguage'+i,'certificateLevel'+i,'bilingualPosition'+i])
   ];
+  const bilingualDestinations = ['','',''];
 
   function selectedSpecialtyLabel(){
     const select = $('specialty');
@@ -283,166 +283,148 @@
       : '';
   }
 
+  const languageName = code => AbroadSecondment.LANGUAGE_NAMES[code] || '—';
+  const displayLevel = level => ({a2:'Α2',b1:'Β1',b2:'Β2',c1:'Γ1/C1',c2:'Γ2/C2'})[level] || '—';
+  const tableName = r => r.tableType === 'main' ? 'Βασικός' : r.tableType === 'alternative' ? 'Εναλλακτικός' : '—';
+  const certificateLabel = c => c ? languageName(c.language) + ' · ' + displayLevel(c.level) : '—';
+
+  function initializeLanguageOptions(){
+    const entries = Object.entries(AbroadSecondment.LANGUAGE_NAMES)
+      .sort((a,b) => a[0]==='other' ? 1 : b[0]==='other' ? -1 : a[1].localeCompare(b[1],'el'));
+    [1,2,3].forEach(i => {
+      entries.forEach(([code,name]) => {
+        const option = document.createElement('option');
+        option.value = code;
+        option.textContent = name;
+        $('certificateLanguage'+i).appendChild(option);
+      });
+    });
+  }
+
   function updateUI(){
     rebuildPreferenceOptions();
-    const tableType = $('tableType').value;
-    const bilingual = $('bilingualPosition').value;
-
-    $('countryLanguageLevelWrap').classList.toggle('hidden', tableType !== 'main');
-    $('alternativeFields').classList.toggle('hidden', tableType !== 'alternative');
-
-    if(tableType === 'main'){
-      $('tableLanguageHelp').textContent =
-        'Βασικός Πίνακας: Β2 = 0 μόρια, Γ1/C1 = 30 μόρια, Γ2/C2 = 50 μόρια.';
-    } else if(tableType === 'alternative'){
-      $('tableLanguageHelp').textContent =
-        'Εναλλακτικός Πίνακας: Β2 = 0 μόρια, Γ1/C1 = 20 μόρια, Γ2/C2 = 30 μόρια.';
-    } else {
-      $('tableLanguageHelp').textContent = 'Επίλεξε πρώτα Βασικό ή Εναλλακτικό Πίνακα.';
-    }
-
-    $('hostBilingualWrap').classList.toggle(
-      'hidden',
-      !(tableType === 'alternative' && bilingual === 'yes')
-    );
-
-    const secondUsed = $('secondLanguageLevel').value !== 'none';
-    $('secondLanguageDistinctWrap').classList.toggle('hidden', !secondUsed);
-    if(!secondUsed) $('secondLanguageDistinct').value = '';
+    const selects = [1,2,3].map(i => $('certificateLanguage'+i));
+    const none = selects[0].value === 'none';
+    // Αποφυγή διπλών δηλώσεων. Ο κινητήρας επίσης κρατά μόνο το
+    // υψηλότερο επίπεδο ανά γλώσσα σε περίπτωση διπλού δεδομένου.
+    selects.forEach((select,index) => {
+      if(none && index>0) select.value='';
+      select.disabled = none && index>0;
+      const usedElsewhere = new Set(selects.filter((_,j)=>j!==index).map(x=>x.value).filter(Boolean));
+      Array.from(select.options).forEach(o => o.disabled = !!o.value && o.value!=='none' && usedElsewhere.has(o.value) && o.value!==select.value);
+      const level=$('certificateLevel'+(index+1));
+      level.disabled = !select.value || select.value==='none';
+      if(level.disabled) level.value='';
+    });
+    let count=0;
+    [1,2,3].forEach(i => {
+      const id=$('preference'+i).value;
+      if(id!==bilingualDestinations[i-1]) $('bilingualPosition'+i).value='unknown';
+      bilingualDestinations[i-1]=id;
+      $('bilingualWrap'+i).classList.toggle('hidden',!id);
+      $('bilingualLabel'+i).textContent = i+'η προτίμηση — '+destinationName(id)+': απαιτεί δίγλωσση διδασκαλία;';
+      if(id) count++;
+    });
+    $('bilingualEmpty').classList.toggle('hidden',count>0);
   }
 
   function values(){
     normalizeYears('educationYears');
     normalizeYears('teachingYears');
-
-    const specialty = normalizeSpecialtyCode($('specialty').value);
-
+    const specialty=normalizeSpecialtyCode($('specialty').value);
+    const rows=[1,2,3].map(i=>({language:$('certificateLanguage'+i).value,level:$('certificateLevel'+i).value}));
+    const certificates=rows.filter(c => c.language && c.language!=='none' && c.level);
     return {
-      specialty,
-      specialtySelected: specialty !== '',
-      preference1: $('preference1').value,
-      preference2: $('preference2').value,
-      preference3: $('preference3').value,
-      preferenceSelected: $('preference1').value !== '',
-      branchAllowed: (specialty && $('preference1').value) ? 'yes' : '',
+      specialty, specialtySelected: !!specialty,
       educationYears: $('educationYears').value,
       educationYearsAnswered: $('educationYears').value !== '',
       teachingYears: $('teachingYears').value,
       teachingYearsAnswered: $('teachingYears').value !== '',
       blockingIssue: $('blockingIssue').value,
-      tableType: $('tableType').value,
-      bilingualPosition: $('bilingualPosition').value,
-
-      phd: $('phd').checked,
-      master: $('master').checked,
-      secondMaster: $('secondMaster').checked,
-      secondDegree: $('secondDegree').checked,
-
-      countryLanguageLevel: $('countryLanguageLevel').value,
-      alternativeLanguage: $('alternativeLanguage').value,
-      alternativeLanguageLevel: $('alternativeLanguageLevel').value,
-      alternativeDifferentFromCountry: $('alternativeDifferentFromCountry').value,
-      hostBilingualLevel: $('hostBilingualLevel').value,
-
-      secondLanguageLevel: $('secondLanguageLevel').value,
-      secondLanguageDistinct: $('secondLanguageDistinct').value
+      phd: $('phd').checked, master: $('master').checked,
+      secondMaster: $('secondMaster').checked, secondDegree: $('secondDegree').checked,
+      certificates,
+      certificatesAnswered: certificates.length>0 || rows[0].language==='none',
+      incompleteCertificates: rows.some(c=>c.language && c.language!=='none' && !c.level)
     };
+  }
+
+  function statusLabel(r){
+    if(r.issues.length) return 'Μη θετικός';
+    if(r.unanswered.length) return 'Ελλιπή στοιχεία';
+    if(r.eligible && (r.bilingualPending || r.localPending)) return 'Θετικός υπό προϋπόθεση';
+    return r.eligible ? 'Θετικός βασικός έλεγχος' : 'Μη ολοκληρωμένος';
+  }
+
+  function statusBoxes(r){
+    const boxes=[];
+    if(r.unanswered.length) boxes.push('<div class="info"><strong>Χρειάζονται ακόμη στοιχεία:</strong><ul class="edu-list-compact"><li>'+r.unanswered.join('</li><li>')+'</li></ul></div>');
+    if(r.issues.length) boxes.push('<div class="danger"><strong>Ο βασικός έλεγχος δεν είναι θετικός:</strong><ul class="edu-list-compact"><li>'+r.issues.join('</li><li>')+'</li></ul></div>');
+    else if(r.eligible && (r.bilingualPending || r.localPending)) boxes.push('<div class="warning"><strong>Ο βασικός έλεγχος είναι θετικός υπό προϋπόθεση.</strong> Εκκρεμεί επιβεβαίωση των απαιτήσεων της συγκεκριμένης θέσης.</div>');
+    else if(r.eligible) boxes.push('<div class="success"><strong>Ο βασικός έλεγχος είναι θετικός.</strong> Απαιτείται πάντως έλεγχος δικαιολογητικών και ειδικών τοπικών προϋποθέσεων.</div>');
+    if(r.warnings.length) boxes.push('<div class="warning"><strong>Παρατηρήσεις:</strong><ul class="edu-list-compact"><li>'+r.warnings.join('</li><li>')+'</li></ul></div>');
+    return boxes.join('');
   }
 
   function calculate(){
     updateUI();
-    const r = AbroadSecondment.calculate(values());
-
-    $('grandTotal').textContent = fmt(r.total);
-    $('academicResult').textContent = fmt(r.academic);
-    $('primaryResult').textContent = fmt(r.tableLanguagePoints);
-    $('secondLanguageResult').textContent = fmt(r.secondLanguagePoints);
-
-    if(r.tableType === 'main'){
-      $('tableResult').textContent = 'Βασικός';
-      $('primaryResultLabel').textContent = 'Γλώσσα χώρας';
-      $('totalOutOf').textContent = 'θεωρητικά έως 185';
-    } else if(r.tableType === 'alternative'){
-      $('tableResult').textContent = 'Εναλλακτικός';
-      $('primaryResultLabel').textContent = 'Εναλλακτική γλώσσα';
-      $('totalOutOf').textContent = 'θεωρητικά έως 165';
-    } else {
-      $('tableResult').textContent = '—';
-      $('primaryResultLabel').textContent = 'Γλώσσα πίνακα';
-      $('totalOutOf').textContent = 'Επίλεξε αξιολογικό πίνακα';
-    }
-
-    const pct = r.theoreticalMax ? Math.min(100, (r.total / r.theoreticalMax) * 100) : 0;
-    $('scoreBar').style.width = pct + '%';
-
-    const boxes = [];
-    if(r.unanswered.length){
-      boxes.push(
-        '<div class="info"><strong>Χρειάζονται ακόμη στοιχεία:</strong><ul class="edu-list-compact"><li>'
-        + r.unanswered.join('</li><li>') + '</li></ul></div>'
-      );
-    }
-
-    if(r.issues.length){
-      boxes.push(
-        '<div class="danger"><strong>Ο βασικός έλεγχος δεν είναι θετικός:</strong><ul class="edu-list-compact"><li>'
-        + r.issues.join('</li><li>') + '</li></ul></div>'
-      );
-    } else if(r.eligible){
-      boxes.push(
-        '<div class="success"><strong>Ο βασικός έλεγχος είναι θετικός.</strong> Με τα δηλωμένα στοιχεία καλύπτονται οι βασικές προϋποθέσεις για τον επιλεγμένο πίνακα. Ο συνδυασμός ειδικότητας και 1ης προτίμησης έχει ήδη ελεγχθεί αυτόματα στο Παράρτημα ΙΙΙ. Απαιτείται πάντως έλεγχος όλων των δικαιολογητικών και των ειδικών τοπικών προϋποθέσεων.</div>'
-      );
-    }
-
-    if(r.warnings.length){
-      boxes.push(
-        '<div class="warning"><strong>Παρατηρήσεις:</strong><ul class="edu-list-compact"><li>'
-        + r.warnings.join('</li><li>') + '</li></ul></div>'
-      );
-    }
-
-    $('eligibilityStatus').innerHTML = boxes.join('');
-    return r;
+    const common=values();
+    const results=[1,2,3].map(i=>{
+      const id=$('preference'+i).value;
+      if(!id) return null;
+      const r=AbroadSecondment.calculateForDestination({...common,destinationId:id,
+        preferenceSelected:!!$('preference1').value, branchAllowed:DESTINATION_BY_ID[id].specs.includes(common.specialty)?'yes':'no',
+        bilingualPosition:$('bilingualPosition'+i).value});
+      return {i,id,r};
+    }).filter(Boolean);
+    const first=results.find(item=>item.i===1);
+    const r=first ? first.r : null;
+    $('grandTotal').textContent = r && r.tableType ? fmt(r.total) : '—';
+    $('academicResult').textContent = fmt(AbroadSecondment.academicPoints(common));
+    $('primaryResult').textContent = r && r.tableType ? fmt(r.tableLanguagePoints) : '—';
+    $('secondLanguageResult').textContent = r && r.tableType ? fmt(r.secondLanguagePoints) : '—';
+    $('tableResult').textContent = r ? tableName(r) : '—';
+    $('primaryResultLabel').textContent = r && r.primary ? 'Γλώσσα πίνακα: '+certificateLabel(r.primary) : 'Γλώσσα πίνακα';
+    $('totalOutOf').textContent = r && r.tableType ? 'θεωρητικά έως '+r.theoreticalMax : 'Δήλωσε χώρα και αποδεκτή γλώσσα';
+    $('scoreBar').style.width = r && r.theoreticalMax ? Math.min(100,r.total/r.theoreticalMax*100)+'%' : '0%';
+    $('eligibilityStatus').innerHTML = r ? statusBoxes(r) : '<div class="info">Επίλεξε ειδικότητα και 1η προτίμηση.</div>';
+    $('countryResults').innerHTML = results.length ? '<h3>Μοριοδότηση ανά προτίμηση</h3>'+results.map(({i,id,r})=>
+      '<div class="stipend-panel"><strong>'+i+'η · '+destinationName(id)+'</strong>'+
+      '<div class="note">Βασικές γλώσσες: '+r.hostLanguages.map(languageName).join(', ')+'</div>'+
+      '<div><strong>'+tableName(r)+'</strong> · '+(r.tableType ? fmt(r.total)+' μόρια' : 'Χωρίς κατάταξη')+'</div>'+
+      '<div>Γλώσσα πίνακα: '+certificateLabel(r.primary)+(r.primary?' ('+fmt(r.tableLanguagePoints)+' μόρια)':'')+'</div>'+
+      '<div>2η γλώσσα: '+certificateLabel(r.second)+(r.second?' ('+fmt(r.secondLanguagePoints)+' μόρια)':'')+'</div>'+
+      '<div>'+statusLabel(r)+'</div>'+ (i===1?'':statusBoxes(r))+'</div>').join(''):'';
+    return results;
   }
 
   async function copySummary(){
-    const r = calculate();
-    const table = r.tableType === 'main'
-      ? 'Βασικός Πίνακας'
-      : (r.tableType === 'alternative' ? 'Εναλλακτικός Πίνακας' : 'Δεν επιλέχθηκε');
-
-    const lines = [
-      'Μόρια Απόσπασης στο Εξωτερικό',
-      `Πίνακας: ${table}`,
-      `Ειδικότητα: ${selectedSpecialtyLabel() || 'Δεν επιλέχθηκε'}`,
-      `1η προτίμηση: ${destinationName($('preference1').value) || 'Δεν επιλέχθηκε'}`,
-      `2η προτίμηση: ${destinationName($('preference2').value) || '—'}`,
-      `3η προτίμηση: ${destinationName($('preference3').value) || '—'}`,
-      `Επιμίσθιο 1ης: ${$('preference1').value ? euro(stipendFor($('preference1').value)) + ' / μήνα' : '—'}`,
-      `Επιμίσθιο 2ης: ${$('preference2').value ? euro(stipendFor($('preference2').value)) + ' / μήνα' : '—'}`,
-      `Επιμίσθιο 3ης: ${$('preference3').value ? euro(stipendFor($('preference3').value)) + ' / μήνα' : '—'}`,
-      `Τίτλοι σπουδών: ${fmt(r.academic)}`,
-      `Γλώσσα πίνακα: ${fmt(r.tableLanguagePoints)}`,
-      `Δεύτερη ξένη γλώσσα: ${fmt(r.secondLanguagePoints)}`,
-      `Σύνολο: ${fmt(r.total)}`,
-      `Βασικός έλεγχος: ${r.eligible ? 'ΘΕΤΙΚΟΣ' : 'ΜΗ ΟΛΟΚΛΗΡΩΜΕΝΟΣ / ΜΗ ΘΕΤΙΚΟΣ'}`,
-      'Ενδεικτικός υπολογισμός βάσει της Υ.Α. 83046/Η2/30-06-2020 (Β΄ 2687).'
-    ];
-
+    const results=calculate();
+    const lines=['Μόρια Απόσπασης στο Εξωτερικό',
+      'Ειδικότητα: '+(selectedSpecialtyLabel()||'Δεν επιλέχθηκε'),
+      'Τίτλοι σπουδών: '+fmt(AbroadSecondment.academicPoints(values()))];
+    results.forEach(({i,id,r})=>{
+      lines.push('',i+'η προτίμηση: '+destinationName(id),
+        'Πίνακας: '+tableName(r),
+        'Γλώσσα πίνακα: '+certificateLabel(r.primary)+' · '+fmt(r.tableLanguagePoints),
+        'Δεύτερη γλώσσα: '+certificateLabel(r.second)+' · '+fmt(r.secondLanguagePoints),
+        'Σύνολο: '+(r.tableType?fmt(r.total):'Χωρίς κατάταξη'),
+        'Βασικός έλεγχος: '+statusLabel(r),
+        'Επιμίσθιο: '+euro(stipendFor(id))+' / μήνα',
+        ...r.issues,...r.unanswered,...r.warnings);
+    });
+    lines.push('Ενδεικτικός υπολογισμός βάσει της Υ.Α. 83046/Η2/30-06-2020 (Β΄ 2687) και πρόσκλησης 11771/Η2/30-01-2026.');
     try{
       await navigator.clipboard.writeText(lines.join('\n'));
-      $('copyBtn').textContent = 'Αντιγράφηκε ✓';
-      setTimeout(() => $('copyBtn').textContent = 'Αντιγραφή', 1400);
-    }catch(e){
-      alert(lines.join('\n'));
-    }
+      $('copyBtn').textContent='Αντιγράφηκε ✓';
+      setTimeout(()=>$('copyBtn').textContent='Αντιγραφή',1400);
+    }catch(e){alert(lines.join('\n'));}
   }
 
   function reset(){
-    document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
-    document.querySelectorAll('input[type="number"]').forEach(el => el.value = '');
-    document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
-    $('secondLanguageLevel').value = 'none';
+    document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked=false);
+    document.querySelectorAll('input[type="number"]').forEach(el => el.value='');
+    document.querySelectorAll('select').forEach(el => el.selectedIndex=0);
     calculate();
     $('specialty').focus();
   }
@@ -450,6 +432,7 @@
   function init(){
     if(initialized) return;
     initialized = true;
+    initializeLanguageOptions();
 
     allIds.forEach(id => {
       const el = $(id);

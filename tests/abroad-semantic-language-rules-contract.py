@@ -16,9 +16,9 @@ def check(name, cond):
 
 check('legacy primaryLevel removed from abroad implementation', 'primaryLevel' not in engine and 'primaryLevel' not in ui and 'primaryLevel' not in page)
 check('legacy primaryLanguagePoints removed from abroad implementation', 'primaryLanguagePoints' not in engine and 'primaryLanguagePoints' not in ui)
-check('country language has semantic input id', 'id="countryLanguageLevel"' in page and "$('countryLanguageLevel').value" in ui)
-check('alternative language has semantic input id', 'id="alternativeLanguageLevel"' in page and "$('alternativeLanguageLevel').value" in ui)
-check('UI sends both semantic language fields', 'countryLanguageLevel:' in ui and 'alternativeLanguageLevel:' in ui)
+check('certificate inputs use language and level', 'certificateLanguage' in page and 'certificateLevel' in page)
+check('UI derives ranking per destination', 'AbroadSecondment.calculateForDestination' in ui)
+check('manual table selection removed', 'id="tableType"' not in page)
 check('engine reads both semantic language fields', 'options.countryLanguageLevel' in engine and 'options.alternativeLanguageLevel' in engine)
 check('preference rules are data-driven', 'const PREFERENCE_RULES = Object.freeze({' in rules and 'specialtyNotes:' in rules)
 check('UI has no destination-specific note branches', "selected.includes('de_mu')" not in ui and "selected.includes('ch')" not in ui)

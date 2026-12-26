@@ -18,7 +18,7 @@
     'title' => 'Μόρια Απόσπασης στο Εξωτερικό',
     'intro' => 'Ενδεικτικός υπολογισμός μορίων και βασικός έλεγχος δικαιώματος για απόσπαση σε ελληνόγλωσσες εκπαιδευτικές μονάδες του εξωτερικού.',
     'meta_class' => 'hero-meta',
-    'badges' => array('Βασικός Πίνακας: έως 185*', 'Εναλλακτικός: έως 165*', 'Β2: προαπαιτούμενο · 0 μόρια', 'Υ.Α. 83046/Η2/2020', 'Παράρτημα ΙΙΙ 2026-2027 ενσωματωμένο', 'Παράρτημα V · επιμίσθια ενσωματωμένα')
+    'badges' => array('Βασικός Πίνακας: έως 185*', 'Εναλλακτικός: έως 165*', 'Β2: προαπαιτούμενο · 0 μόρια', 'Υ.Α. 83046/Η2/2020', 'Παραρτήματα ΙΙ–ΙΙΙ 2026–2027', 'Παράρτημα V · επιμίσθια ενσωματωμένα')
   )); ?>
 
   <?php calculatorColumnsStart(); ?>
@@ -115,25 +115,6 @@ foreach ($abroadSpecialties as $internalCode) {
             <?php calculatorDisclosureEnd(); ?>
           </div>
 
-          <div class="field">
-            <label for="tableType">Αξιολογικός πίνακας</label>
-            <select id="tableType">
-              <option value="">— Επίλεξε —</option>
-              <option value="main">Βασικός Πίνακας — γλώσσα χώρας υποδοχής</option>
-              <option value="alternative">Εναλλακτικός Πίνακας — Αγγλικά / Γαλλικά / Γερμανικά</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="bilingualPosition">Η θέση της 1ης προτίμησης απαιτεί διδασκαλία σε δύο γλώσσες;
-              <small>Αν δεν είναι ακόμη γνωστή η θέση, άφησε «Δεν γνωρίζω ακόμη». Για δίγλωσση διδασκαλία απαιτείται Γ1/C1 στη γλώσσα της χώρας. Π.χ. ορισμένα μαθήματα στα επιχορηγούμενα σχολεία της Βαυαρίας (πρόσκληση 2026–2027, κεφ. Ε΄ §2).</small>
-            </label>
-            <select id="bilingualPosition">
-              <option value="unknown">Δεν γνωρίζω ακόμη</option>
-              <option value="no">Όχι</option>
-              <option value="yes">Ναι</option>
-            </select>
-          </div>
         </div>
 
         <div id="preferenceNotes"></div>
@@ -181,88 +162,46 @@ foreach ($abroadSpecialties as $internalCode) {
       <?php calculatorCardEnd(); ?>
 
       <?php calculatorCardStart(); ?>
-        <h2>3. Γλωσσομάθεια αξιολογικού πίνακα</h2>
-        <p class="subtitle">Το Β2 είναι το ελάχιστο επίπεδο συμμετοχής και δεν μοριοδοτείται.</p>
-
-        <div id="countryLanguageLevelWrap" class="field hidden">
-          <label for="countryLanguageLevel">Επίπεδο γλώσσας χώρας υποδοχής</label>
-          <select id="countryLanguageLevel">
-            <option value="">— Επίλεξε —</option>
-            <option value="b2">Β2 — Καλή γνώση · 0 μόρια</option>
-            <option value="c1">Γ1 / C1 — Πολύ καλή γνώση</option>
-            <option value="c2">Γ2 / C2 — Άριστη γνώση</option>
-          </select>
+        <h2>3. Πιστοποιημένες ξένες γλώσσες</h2>
+        <p class="subtitle">Δήλωσε έως τρεις διαφορετικές γλώσσες και το υψηλότερο πιστοποιημένο επίπεδο κάθε μίας. Ο πίνακας και η μοριοδότηση προκύπτουν αυτόματα χωριστά για κάθε προτίμηση.</p>
+        <div class="field-grid">
+          <?php for ($i = 1; $i <= 3; $i++): ?>
+            <div class="field">
+              <label for="certificateLanguage<?php echo $i; ?>"><?php echo $i; ?>η ξένη γλώσσα</label>
+              <select id="certificateLanguage<?php echo $i; ?>">
+                <option value="">— Δεν δηλώνω —</option>
+                <?php if ($i === 1): ?><option value="none">Δεν διαθέτω πιστοποιημένη γλώσσα</option><?php endif; ?>
+              </select>
+            </div>
+            <div class="field">
+              <label for="certificateLevel<?php echo $i; ?>">Πιστοποιημένο επίπεδο</label>
+              <select id="certificateLevel<?php echo $i; ?>" disabled>
+                <option value="">— Επίλεξε —</option>
+                <option value="a2">Α2</option><option value="b1">Β1</option>
+                <option value="b2">Β2</option><option value="c1">Γ1 / C1</option><option value="c2">Γ2 / C2</option>
+              </select>
+            </div>
+          <?php endfor; ?>
         </div>
-
-        <div id="alternativeFields" class="field-grid hidden edu-mt-13">
-          <div class="field">
-            <label for="alternativeLanguage">Εναλλακτική γλώσσα</label>
-            <select id="alternativeLanguage">
-              <option value="">— Επίλεξε —</option>
-              <option value="english">Αγγλικά</option>
-              <option value="french">Γαλλικά</option>
-              <option value="german">Γερμανικά</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="alternativeLanguageLevel">Επίπεδο εναλλακτικής γλώσσας</label>
-            <select id="alternativeLanguageLevel">
-              <option value="">— Επίλεξε —</option>
-              <option value="b2">Β2 — Καλή γνώση · 0 μόρια</option>
-              <option value="c1">Γ1 / C1 — Πολύ καλή γνώση</option>
-              <option value="c2">Γ2 / C2 — Άριστη γνώση</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="alternativeDifferentFromCountry">Η παραπάνω γλώσσα είναι διαφορετική από τη γλώσσα της χώρας απόσπασης;</label>
-            <select id="alternativeDifferentFromCountry">
-              <option value="">— Επίλεξε —</option>
-              <option value="yes">Ναι</option>
-              <option value="no">Όχι</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="hostBilingualWrap" class="field hidden edu-mt-13">
-          <label for="hostBilingualLevel">Γλώσσα χώρας υποδοχής για δίγλωσση διδασκαλία
-            <small>Στον Εναλλακτικό Πίνακα η γλώσσα της χώρας ελέγχεται ξεχωριστά. Αν δεν γνωρίζεις ακόμη τη θέση, το πεδίο είναι προαιρετικό και βοηθά να ελέγξεις αν καλύπτεις και δίγλωσση διδασκαλία.</small>
-          </label>
-          <select id="hostBilingualLevel">
-            <option value="">— Επίλεξε —</option>
-            <option value="below_b2">Κάτω από Β2 / χωρίς πιστοποίηση</option>
-            <option value="b2">Β2</option>
-            <option value="c1">Γ1 / C1</option>
-            <option value="c2">Γ2 / C2</option>
-          </select>
-        </div>
-
-        <div id="tableLanguageHelp" class="note">Επίλεξε πρώτα Βασικό ή Εναλλακτικό Πίνακα.</div>
+        <div class="note">Β2: προϋπόθεση συμμετοχής, χωρίς μόρια για τη γλώσσα πίνακα. Μοριοδοτείται μόνο μία ακόμη διαφορετική ξένη γλώσσα. Αν γνωρίζεις γλώσσα που δεν περιλαμβάνεται στη λίστα, δήλωσε την ισχυρότερη από αυτές ως «Άλλη ξένη γλώσσα». Η τρίτη γλώσσα εξετάζεται στην ισοβαθμία, όχι ως πρόσθετα μόρια. Για τη μοριοδότηση το εργαλείο χρησιμοποιεί την ισχυρότερη επιτρεπόμενη βασική γλώσσα, ή εναλλακτική αν δεν υπάρχει βασική Β2, και την ισχυρότερη διαφορετική δεύτερη γλώσσα.</div>
       <?php calculatorCardEnd(); ?>
 
       <?php calculatorCardStart(); ?>
-        <h2>4. Δεύτερη ξένη γλώσσα</h2>
-        <p class="subtitle">Πρόκειται για πρόσθετη, διαφορετική ξένη γλώσσα από εκείνη που χρησιμοποιείται για την κατάταξη στον πίνακα.</p>
-
-        <div class="field-grid">
-          <div class="field">
-            <label for="secondLanguageLevel">Επίπεδο δεύτερης ξένης γλώσσας</label>
-            <select id="secondLanguageLevel">
-              <option value="none">Δεν δηλώνω δεύτερη ξένη γλώσσα</option>
-              <option value="b2">Β2 — 10 μόρια</option>
-              <option value="c1">Γ1 / C1 — 20 μόρια</option>
-              <option value="c2">Γ2 / C2 — 30 μόρια</option>
-            </select>
-          </div>
-
-          <div class="field" id="secondLanguageDistinctWrap">
-            <label for="secondLanguageDistinct">Είναι διαφορετική γλώσσα από εκείνη του αξιολογικού πίνακα;</label>
-            <select id="secondLanguageDistinct">
-              <option value="">— Επίλεξε —</option>
-              <option value="yes">Ναι</option>
-              <option value="no">Όχι</option>
-            </select>
-          </div>
+        <h2>4. Δίγλωσση διδασκαλία ανά προτίμηση</h2>
+        <p class="subtitle">Για δίγλωσση θέση απαιτείται Γ1/C1 στη γλώσσα της χώρας υποδοχής. Αν δεν ξέρεις ακόμη τη θέση, άφησε την προεπιλογή.</p>
+        <div class="field-grid" id="bilingualFields">
+          <?php for ($i = 1; $i <= 3; $i++): ?>
+            <div class="field hidden" id="bilingualWrap<?php echo $i; ?>">
+              <label for="bilingualPosition<?php echo $i; ?>" id="bilingualLabel<?php echo $i; ?>"><?php echo $i; ?>η προτίμηση</label>
+              <select id="bilingualPosition<?php echo $i; ?>">
+                <option value="unknown">Δεν γνωρίζω ακόμη</option>
+                <option value="no">Όχι</option><option value="yes">Ναι</option>
+              </select>
+            </div>
+          <?php endfor; ?>
         </div>
+        <div id="bilingualEmpty" class="note">Επίλεξε χώρα για να εμφανιστεί ο έλεγχος.</div>
+        <div class="note">Οι ειδικές τοπικές απαιτήσεις (π.χ. Ελβετία, Βαυαρία) και τα πιστοποιητικά ελέγχονται από την αρμόδια υπηρεσία.</div>
       <?php calculatorCardEnd(); ?>
 
       <?php calculatorCardStart(); ?>
@@ -290,16 +229,16 @@ foreach ($abroadSpecialties as $internalCode) {
     <?php calculatorMainEnd(); ?>
 
     <?php calculatorResultsStart(array('attrs' => array('aria-live' => 'polite'))); ?>
-      <h2>Αποτέλεσμα</h2>
+      <h2>Αποτέλεσμα 1ης προτίμησης</h2>
 
       <?php calculatorScoreHeader(array(
         'variant' => 'staged',
         'class' => 'big-total',
         'value_id' => 'grandTotal',
-        'value_html' => '0',
+        'value_html' => '—',
         'value_class' => 'number',
         'cap_id' => 'totalOutOf',
-        'cap_html' => 'Επίλεξε αξιολογικό πίνακα',
+        'cap_html' => 'Δήλωσε χώρα και γλώσσες',
         'cap_class' => 'outof'
       )); ?>
 
@@ -311,6 +250,7 @@ foreach ($abroadSpecialties as $internalCode) {
       <?php calculatorResultRow(array('label_html' => 'Πίνακας', 'value_html' => '—', 'value_id' => 'tableResult')); ?>
 
       <div id="eligibilityStatus" role="status" aria-live="polite"></div>
+      <div id="countryResults"></div>
 
       <?php calculatorActions(array(array('attrs' => array('type' => 'button', 'class' => 'secondary', 'id' => 'copyBtn'), 'html' => 'Αντιγραφή'), array('attrs' => array('type' => 'button', 'class' => 'secondary', 'id' => 'resetBtn'), 'html' => 'Καθαρισμός'))); ?>
 
@@ -321,11 +261,12 @@ foreach ($abroadSpecialties as $internalCode) {
   <?php calculatorColumnsEnd(); ?>
 
   <?php sourceCardStart(); ?>
-    <p><strong>Πηγή:</strong> Υ.Α. 83046/Η2/30-06-2020, ΦΕΚ Β΄ 2687/01.07.2020, ιδίως άρθρα 2–3. Η πρόσκληση 11771/Η2/30-01-2026 για το σχολικό έτος 2026-2027 και το 2027 Νοτίου Ημισφαιρίου εξακολουθεί να χρησιμοποιεί την παραπάνω Υ.Α. για την κατάρτιση των πινάκων και τη μοριοδότηση. Ο πίνακας χωρών/ειδικοτήτων έχει ενσωματωθεί από το <strong>Παράρτημα ΙΙΙ</strong> και τα μηνιαία επιμίσθια από το <strong>Παράρτημα V</strong> της πρόσκλησης 11771/Η2/30-01-2026 (ΑΔΑ: 9Η5Ο46ΝΚΠΔ-Λ91).</p>
+    <p><strong>Πηγή:</strong> Υ.Α. 83046/Η2/30-06-2020, ΦΕΚ Β΄ 2687/01.07.2020, ιδίως άρθρα 2–3. Η πρόσκληση 11771/Η2/30-01-2026 για το σχολικό έτος 2026-2027 και το 2027 Νοτίου Ημισφαιρίου εξακολουθεί να χρησιμοποιεί την παραπάνω Υ.Α. για την κατάρτιση των πινάκων και τη μοριοδότηση. Οι βασικές γλώσσες προέρχονται από το <strong>Παράρτημα ΙΙ</strong>. Ο πίνακας χωρών/ειδικοτήτων έχει ενσωματωθεί από το <strong>Παράρτημα ΙΙΙ</strong> και τα μηνιαία επιμίσθια από το <strong>Παράρτημα V</strong> της πρόσκλησης 11771/Η2/30-01-2026 (ΑΔΑ: 9Η5Ο46ΝΚΠΔ-Λ91).</p>
+    <p>Ο βασικός πίνακας προηγείται του εναλλακτικού (άρθρα 5–6 της Υ.Α.). Η πρόσθετη επιλογή άλλης χώρας ανά ήπειρο (τρίτος πίνακας, άρθρο 6 παρ. 4) δεν υπολογίζεται εδώ. Η Υ.Α. 131232/Η2 (Β΄ 6292/16.10.2026) επικαιροποιεί μεταξύ άλλων την αναφορά στα πιστοποιητικά γλωσσομάθειας, χωρίς να αλλάζει τη βαθμολόγηση του άρθρου 3 παρ. 3.</p>
     <p>Στο Παράρτημα V τα ποσά αναγράφονται σε ευρώ και σημειώνεται ότι το επιμίσθιο είναι <strong>αφορολόγητο από 01-01-2012</strong> (ν. 4038/2012). Ο ισχύων Κώδικας Φορολογίας Εισοδήματος εξαιρεί επίσης το επίδομα αλλοδαπής των λοιπών δημόσιων πολιτικών υπηρεσιών από το εισόδημα μισθωτής εργασίας (άρθρο 14 παρ. 1γ ν. 4172/2013).</p>
     <p>Ως προς τις ειδικές κρατήσεις, η παλαιά εισφορά <strong>1% υπέρ ΤΠΔΥ έχει καταργηθεί</strong> με το άρθρο 84 ν. 4997/2022, ενώ η ειδική εισφορά αλληλεγγύης για την καταπολέμηση της ανεργίας <strong>2%</strong> της παρ. 2α του άρθρου 38 ν. 3986/2011 εξακολουθεί να ισχύει. Επειδή το Παράρτημα V της πρόσκλησης 2026 αναφέρει το αφορολόγητο αλλά δεν επαναλαμβάνει αναλυτικό πίνακα κρατήσεων, το εργαλείο εμφανίζει το 98% ως <strong>ενδεικτικό ποσό μετά τη νόμιμη κράτηση 2%</strong> και όχι ως δεσμευτική εκκαθάριση μισθοδοσίας.</p>
     <p>Το «ενδεικτικό 12μηνο» είναι απλός πολλαπλασιασμός του μηνιαίου ποσού × 12. Τυχόν φορολογικές υποχρεώσεις στη χώρα υποδοχής, τραπεζικά έξοδα ή άλλες προσωπικές/τοπικές επιβαρύνσεις δεν περιλαμβάνονται.</p>
-    <?php sourceCardLinksStart(); ?><?php sourceCardLink('https://api.et.gr/apiFEK/1/2026/49/pdf#page=49', 'ν. 5291/2026 — άρθρο 84 (ΦΕΚ Α΄ 49)'); ?><?php sourceCardLink('https://www.takisroumpis.gr/wp-content/uploads/2026/10/%CE%A6%CE%95%CE%9A-6292_2026.pdf#page=2', 'Υ.Α. 131232/Η2 — ΦΕΚ Β΄ 6292/2026 (PDF)'); ?><?php sourceCardLink('https://www.minedu.gov.gr/news/63949-30-01-26-prosklisi-ekdilosis-endiaferontos-ekpaideftikon-gia-apospasi-sto-eksoteriko-apo-to-sxoliko-etos-2026-2027-kai-apo-to-etos-2027-notiou-imisfairiou', 'Επίσημη ανακοίνωση ΥΠΑΙΘΑ'); ?><?php sourceCardLink('https://www.minedu.gov.gr/publications/docs2026/9%CE%975%CE%9F46%CE%9D%CE%9A%CE%A0%CE%94-%CE%9B91_%CE%A0%CE%A1%CE%9F%CE%A3%CE%9A%CE%9B%CE%97%CE%A3%CE%97_%CE%95%CE%9D%CE%94%CE%99%CE%91%CE%A6%CE%95%CE%A1%CE%9F%CE%9D%CE%A4%CE%9F%CE%A3_%CE%93%CE%99%CE%91_%CE%A3%CE%A7_%CE%95%CE%A4%CE%9F%CE%A3_2026-2027-%CE%9D.%CE%97_2027.pdf', 'Πρόσκληση — Παράρτημα V (PDF)'); ?><?php sourceCardLink('https://elib.aade.gr/elib/printview?d=%2Fgr%2Fact%2F2013%2F4172%2Fmain%2Fsec%2F1%2Fpart%2F6%2Fart%2F67%2F', 'ΚΦΕ — άρθρο 14 παρ. 1γ'); ?><?php sourceCardLink('https://www.efka.gov.gr/el/menoy/sychnes-eroteseis/asphalisi-eisphores/asphalismenoi/misthotoi-demosioy-tomea/epistrophe-achreostetos-katabletheison-eisphoron/epistrophe-tes-eidikes-eisphoras-1-yper-tpdy', 'e-ΕΦΚΑ — κατάργηση 1% ΤΠΔΥ'); ?><?php sourceCardLink('https://www.e-nomothesia.gr/kat-oikonomia/n-3986-2011.html', 'ν. 3986/2011 — άρθρο 38'); ?><?php sourceCardLinksEnd(); ?>
+    <?php sourceCardLinksStart(); ?><?php sourceCardLink('https://api.et.gr/apiFEK/2/2020/2687/pdf', 'Υ.Α. 83046/Η2 — ΦΕΚ Β΄ 2687/2020'); ?><?php sourceCardLink('https://api.et.gr/apiFEK/1/2026/49/pdf#page=49', 'ν. 5291/2026 — άρθρο 84 (ΦΕΚ Α΄ 49)'); ?><?php sourceCardLink('https://www.takisroumpis.gr/wp-content/uploads/2026/10/%CE%A6%CE%95%CE%9A-6292_2026.pdf#page=2', 'Υ.Α. 131232/Η2 — ΦΕΚ Β΄ 6292/2026 (PDF)'); ?><?php sourceCardLink('https://www.minedu.gov.gr/news/63949-30-01-26-prosklisi-ekdilosis-endiaferontos-ekpaideftikon-gia-apospasi-sto-eksoteriko-apo-to-sxoliko-etos-2026-2027-kai-apo-to-etos-2027-notiou-imisfairiou', 'Επίσημη ανακοίνωση ΥΠΑΙΘΑ'); ?><?php sourceCardLink('https://www.minedu.gov.gr/publications/docs2026/9%CE%975%CE%9F46%CE%9D%CE%9A%CE%A0%CE%94-%CE%9B91_%CE%A0%CE%A1%CE%9F%CE%A3%CE%9A%CE%9B%CE%97%CE%A3%CE%97_%CE%95%CE%9D%CE%94%CE%99%CE%91%CE%A6%CE%95%CE%A1%CE%9F%CE%9D%CE%A4%CE%9F%CE%A3_%CE%93%CE%99%CE%91_%CE%A3%CE%A7_%CE%95%CE%A4%CE%9F%CE%A3_2026-2027-%CE%9D.%CE%97_2027.pdf', 'Πρόσκληση — Παραρτήματα ΙΙ–V (PDF)'); ?><?php sourceCardLink('https://elib.aade.gr/elib/printview?d=%2Fgr%2Fact%2F2013%2F4172%2Fmain%2Fsec%2F1%2Fpart%2F6%2Fart%2F67%2F', 'ΚΦΕ — άρθρο 14 παρ. 1γ'); ?><?php sourceCardLink('https://www.efka.gov.gr/el/menoy/sychnes-eroteseis/asphalisi-eisphores/asphalismenoi/misthotoi-demosioy-tomea/epistrophe-achreostetos-katabletheison-eisphoron/epistrophe-tes-eidikes-eisphoras-1-yper-tpdy', 'e-ΕΦΚΑ — κατάργηση 1% ΤΠΔΥ'); ?><?php sourceCardLink('https://www.e-nomothesia.gr/kat-oikonomia/n-3986-2011.html', 'ν. 3986/2011 — άρθρο 38'); ?><?php sourceCardLinksEnd(); ?>
     <?php sourceCardDisclaimerStart(); ?>Το εργαλείο αφορά τις ελληνόγλωσσες εκπαιδευτικές μονάδες εξωτερικού και δεν υποκαθιστά τον έλεγχο της πρόσκλησης, της μισθοδοτικής εκκαθάρισης και των ειδικών τοπικών προϋποθέσεων.<?php sourceCardDisclaimerEnd(); ?>
   <?php sourceCardEnd(); ?>
 

@@ -17,7 +17,7 @@ check('abroad UI controller extracted', "edu_asset_url('includes/abroad-ui.js')"
 check('no inline JS block remains', re.search(r'<script(?![^>]*\bsrc=)[^>]*>\s*\S', page, re.I|re.S) is None)
 check('no inline action handlers remain', 'onclick' not in page.lower())
 check('calculation engine loaded before UI', page.find('abroad-calculations.js') < page.find('abroad-ui.js'))
-check('UI uses calculation engine', 'AbroadSecondment.calculate(values())' in ui)
+check('UI uses calculation engine', 'AbroadSecondment.calculateForDestination' in ui)
 check('calculation engine remains DOM-free', 'document.' not in engine and 'getElementById' not in engine and 'querySelector' not in engine)
 check('UI has no PHP fragments', '<?php' not in ui and 'json_encode' not in ui)
 check('UI reads rendered specialty label', 'selectedSpecialtyLabel' in ui and 'select.options[select.selectedIndex]' in ui)
