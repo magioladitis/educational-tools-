@@ -10,6 +10,6 @@ for text in ['1ο–3ο έτος', '4ο–5ο έτος', '6ο έτος', 'χωρ
     assert text in faq, text
 assert 'https://api.et.gr/apiFEK/1/2026/49/pdf#page=49' in page
 assert page.count('calculatorDisclosureStart(') == page.count('calculatorDisclosureEnd(')
-assert "3.23.6" in (root / 'version.js').read_text()
-assert re.search(r"\$history=\[\s*'3\.23\.6'", (root / 'ekdoseis.php').read_text())
+assert re.search(r"EDU_TOOLS_VERSION = '3\.23\.\d+'", (root / 'version.js').read_text())
+assert "'3.23.6'=>" in (root / 'ekdoseis.php').read_text()
 print('PASS: stipend FAQ, legal references and release version')

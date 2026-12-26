@@ -90,7 +90,7 @@ foreach ($abroadSpecialties as $internalCode) {
             <input type="number" id="teachingYears" min="0" max="50" step="1" inputmode="numeric" value="" placeholder="π.χ. 8">
           </div>
 
-          <div class="field">
+          <div class="field full">
             <label for="blockingIssue">Κώλυμα απόσπασης
               <small>Υπάρχει κάποιο από τα κωλύματα της τρέχουσας πρόσκλησης;</small>
             </label>
@@ -99,6 +99,20 @@ foreach ($abroadSpecialties as $internalCode) {
               <option value="no">Όχι</option>
               <option value="yes">Ναι / πιθανόν</option>
             </select>
+            <?php calculatorDisclosureStart(array(
+              'summary' => 'Τι θεωρείται κώλυμα στην τρέχουσα πρόσκληση;',
+              'open' => false
+            )); ?>
+              <ul class="criteria-list">
+                <li>Προηγούμενη διακοπή απόσπασης για πλημμελή άσκηση καθηκόντων, ανεπάρκεια ή αδικαιολόγητες/μακρές απουσίες.</li>
+                <li>Ορισμένες ποινικές ή πειθαρχικές περιπτώσεις ή εκκρεμής Ε.Δ.Ε.</li>
+                <li>Ολοκλήρωση του προβλεπόμενου χρόνου στα Ευρωπαϊκά Σχολεία.</li>
+                <li>Οικειοθελής διακοπή ή ανάκληση απόσπασης όταν δεν έχει παρέλθει η προβλεπόμενη διετία.</li>
+                <li>Υπηρεσία με απόσπαση στο εξωτερικό κατά το έτος που ορίζει η πρόσκληση ή συμπλήρωση τριετίας με επιμίσθιο.</li>
+                <li>Ειδικοί περιορισμοί για επιχορηγούμενα σχολεία της Βαυαρίας.</li>
+              </ul>
+              <div class="note">Ο παραπάνω κατάλογος είναι συνοπτικός. Για οριακή περίπτωση απαιτείται έλεγχος του πλήρους κειμένου της εκάστοτε πρόσκλησης.</div>
+            <?php calculatorDisclosureEnd(); ?>
           </div>
 
           <div class="field">
@@ -111,11 +125,11 @@ foreach ($abroadSpecialties as $internalCode) {
           </div>
 
           <div class="field">
-            <label for="bilingualPosition">Η θέση απαιτεί διδασκαλία σε δύο γλώσσες;
-              <small>Σε αυτή την περίπτωση απαιτείται τουλάχιστον Γ1/C1 στη γλώσσα της χώρας υποδοχής.</small>
+            <label for="bilingualPosition">Η θέση της 1ης προτίμησης απαιτεί διδασκαλία σε δύο γλώσσες;
+              <small>Αν δεν είναι ακόμη γνωστή η θέση, άφησε «Δεν γνωρίζω ακόμη». Για δίγλωσση διδασκαλία απαιτείται Γ1/C1 στη γλώσσα της χώρας. Π.χ. ορισμένα μαθήματα στα επιχορηγούμενα σχολεία της Βαυαρίας (πρόσκληση 2026–2027, κεφ. Ε΄ §2).</small>
             </label>
             <select id="bilingualPosition">
-              <option value="">— Επίλεξε —</option>
+              <option value="unknown">Δεν γνωρίζω ακόμη</option>
               <option value="no">Όχι</option>
               <option value="yes">Ναι</option>
             </select>
@@ -141,21 +155,7 @@ foreach ($abroadSpecialties as $internalCode) {
           <div class="note"><strong>Νομική βάση:</strong> άρθρο 16 παρ. 3 ν. 4415/2016, όπως τροποποιήθηκε με το άρθρο 84 ν. 5291/2026 (ΦΕΚ Α΄ 49/30.03.2026), και Υ.Α. 131232/Η2 (ΦΕΚ Β΄ 6292/16.10.2026). Βλ. τους συνδέσμους στις Πηγές / Νομική βάση.</div>
         <?php calculatorDisclosureEnd(); ?>
 
-        <?php calculatorDisclosureStart(array(
-          'summary' => 'Τι θεωρείται κώλυμα στην τρέχουσα πρόσκληση;',
-          'open' => true,
-          'attrs' => array('data-mobile-collapsed' => 'true')
-        )); ?>
-          <ul class="criteria-list">
-            <li>Προηγούμενη διακοπή απόσπασης για πλημμελή άσκηση καθηκόντων, ανεπάρκεια ή αδικαιολόγητες/μακρές απουσίες.</li>
-            <li>Ορισμένες ποινικές ή πειθαρχικές περιπτώσεις ή εκκρεμής Ε.Δ.Ε.</li>
-            <li>Ολοκλήρωση του προβλεπόμενου χρόνου στα Ευρωπαϊκά Σχολεία.</li>
-            <li>Οικειοθελής διακοπή ή ανάκληση απόσπασης όταν δεν έχει παρέλθει η προβλεπόμενη διετία.</li>
-            <li>Υπηρεσία με απόσπαση στο εξωτερικό κατά το έτος που ορίζει η πρόσκληση ή συμπλήρωση τριετίας με επιμίσθιο.</li>
-            <li>Ειδικοί περιορισμοί για επιχορηγούμενα σχολεία της Βαυαρίας.</li>
-          </ul>
-          <div class="note">Ο παραπάνω κατάλογος είναι συνοπτικός. Για οριακή περίπτωση απαιτείται έλεγχος του πλήρους κειμένου της εκάστοτε πρόσκλησης.</div>
-        <?php calculatorDisclosureEnd(); ?>
+
       <?php calculatorCardEnd(); ?>
 
       <?php calculatorCardStart(); ?>
@@ -225,10 +225,11 @@ foreach ($abroadSpecialties as $internalCode) {
 
         <div id="hostBilingualWrap" class="field hidden edu-mt-13">
           <label for="hostBilingualLevel">Γλώσσα χώρας υποδοχής για δίγλωσση διδασκαλία
-            <small>Στον Εναλλακτικό Πίνακα, αν η θέση απαιτεί διδασκαλία σε δύο γλώσσες, δηλώνεται ξεχωριστά το επίπεδο της γλώσσας της χώρας.</small>
+            <small>Στον Εναλλακτικό Πίνακα η γλώσσα της χώρας ελέγχεται ξεχωριστά. Αν δεν γνωρίζεις ακόμη τη θέση, το πεδίο είναι προαιρετικό και βοηθά να ελέγξεις αν καλύπτεις και δίγλωσση διδασκαλία.</small>
           </label>
           <select id="hostBilingualLevel">
             <option value="">— Επίλεξε —</option>
+            <option value="below_b2">Κάτω από Β2 / χωρίς πιστοποίηση</option>
             <option value="b2">Β2</option>
             <option value="c1">Γ1 / C1</option>
             <option value="c2">Γ2 / C2</option>
