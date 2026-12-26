@@ -1,0 +1,37 @@
+/* Scoped extensions to the shared calculator layout. */
+.edu-page-children-disability [hidden] {display:none!important}
+body.edu-ui.edu-calc-standard.edu-page-children-disability .guide-date-note {margin:0 0 16px}
+.edu-page-children-disability .guide-person {border:1px solid var(--border,#dbe4ed);border-radius:12px;padding:14px;margin:0 0 12px;min-width:0;background:var(--soft,#f8fafc)}
+.edu-page-children-disability .guide-person-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+body.edu-ui.edu-calc-standard.edu-page-children-disability .guide-person-head h3 {margin:0}
+.edu-page-children-disability .guide-person-head button {width:auto;margin:0;padding:7px 12px;min-height:44px}
+body.edu-ui.edu-calc-standard.edu-page-children-disability .guide-check {display:flex;align-items:flex-start;gap:9px;margin:7px 0 13px;font-weight:600;cursor:pointer}
+.edu-page-children-disability .guide-check input {width:20px;height:20px;flex:none;margin:2px 0 0}
+.edu-page-children-disability .guide-add {width:auto;min-height:44px;margin-top:3px}
+.edu-page-children-disability .guide-subfields {margin-top:12px}
+.edu-page-children-disability .guide-result-row {border-bottom:1px solid var(--border,#dbe4ed);padding:11px 0;overflow-wrap:anywhere}
+.edu-page-children-disability .guide-result-row:last-child {border-bottom:0}
+.edu-page-children-disability .guide-state {font-weight:700;display:inline-block;margin:4px 0}
+.edu-page-children-disability .guide-state[data-state="yes"] {color:#17723b}
+.edu-page-children-disability .guide-state[data-state="no"] {color:#a22626}
+.edu-page-children-disability .guide-state[data-state="pending"] {color:#946000}
+.edu-page-children-disability .guide-doc-list {list-style:none;padding:0;margin:0}
+.edu-page-children-disability .guide-doc-list li {border:1px solid var(--border,#dbe4ed);border-radius:10px;padding:13px;margin:8px 0;overflow-wrap:anywhere}
+.edu-page-children-disability .guide-doc-list p {margin:5px 0}
+.edu-page-children-disability #guidePrintSummary {margin-bottom:14px;padding:12px;border:1px solid var(--border,#dbe4ed);border-radius:10px}
+.edu-page-children-disability #result {scroll-margin-top:16px;margin-top:16px}
+@media (max-width:620px) {
+  .edu-page-children-disability .guide-person {padding:11px}
+  .edu-page-children-disability .guide-add {width:100%}
+}
+@media print {
+  .edu-page-children-disability #guideInputs,
+  .edu-page-children-disability #guideSummary,
+  .edu-page-children-disability .guide-date-note,
+  .edu-page-children-disability .guide-output-actions,
+  .edu-page-children-disability #copyGuideStatus,
+  .edu-page-children-disability .edu-mobile-sticky-action {display:none!important}
+  .edu-page-children-disability .layout {display:none!important}
+  .edu-page-children-disability .guide-doc-list li,.edu-page-children-disability .guide-result-row {break-inside:avoid}
+  .edu-page-children-disability #result {box-shadow:none;border:0;margin:0;padding:0}
+}

@@ -6,20 +6,9 @@ function ok(cond,msg,extra=''){if(cond){pass++;console.log('PASS',msg)}else{fail
 function loadInto(ctx,rel){vm.runInContext(fs.readFileSync(path.join(ROOT,rel),'utf8'),ctx,{filename:rel});}
 function approx(a,b){return Math.abs(Number(a)-Number(b))<1e-9;}
 
-// 1) Children/disability guide: execute the extracted UI module against a tiny DOM.
-class CL{constructor(hidden=false){this.s=new Set(hidden?['hidden']:[])} add(x){this.s.add(x)} remove(x){this.s.delete(x)} toggle(x,on){if(on)this.s.add(x);else this.s.delete(x)} contains(x){return this.s.has(x)}}
-function elem(id,{value='',hidden=false}={}){return {id,value,checked:false,style:{display:''},classList:new CL(hidden),innerHTML:'',textContent:'',listeners:{},addEventListener(t,fn){(this.listeners[t]??=[]).push(fn)}}}
-const E={};
-['criterion','childrenQuestions','disabilityQuestions','childCase','familyCertificateStatus','disabilityPerson','disabilityPercent','spouseMarriageQuestion','marriageYears4Plus','candidateMentalQuestion','candidateMentalCondition','disabilityCertificate','result','showDocumentsBtn'].forEach(id=>E[id]=elem(id,{hidden:['childrenQuestions','disabilityQuestions','spouseMarriageQuestion','candidateMentalQuestion'].includes(id)}));
-const guideCtx={console,document:{getElementById:id=>E[id]||null,querySelectorAll(sel){return sel==='input[name="familySpecialCase"]:checked'?[]:[]}},setTimeout,Number,Array,Set};
-guideCtx.window=guideCtx;vm.createContext(guideCtx);loadInto(guideCtx,'includes/children-disability-documents-ui.js');
-E.criterion.value='children'; guideCtx.updateVisibility();
-ok(!E.childrenQuestions.classList.contains('hidden') && E.disabilityQuestions.classList.contains('hidden'),'children guide visibility preserved');
-E.childCase.value='under23';E.familyCertificateStatus.value='yes';guideCtx.showDocuments();
-ok(E.result.style.display==='block' && E.result.innerHTML.includes('Πιστοποιητικό οικογενειακής κατάστασης'),'children guide produces family-certificate guidance');
-E.criterion.value='disability';E.disabilityPerson.value='candidate';E.disabilityPercent.value='40';E.candidateMentalCondition.value='no';E.disabilityCertificate.value='kepa';guideCtx.showDocuments();
-ok(E.result.innerHTML.includes('μικρότερο από 50%'),'disability guide keeps under-50 warning');
-ok((E.criterion.listeners.change||[]).length===1 && (E.disabilityPerson.listeners.change||[]).length===1 && (E.showDocumentsBtn.listeners.click||[]).length===1,'children/disability handlers are externally bound');
+// 1) Modern children/disability guide: dedicated scoring and evidence regression.
+const guideRun=require('child_process').spawnSync(process.execPath,[path.join(__dirname,'children-disability-v32310-contract.js')],{encoding:'utf8'});
+ok(guideRun.status===0,'children/disability guide scoring and proof rules',guideRun.stderr);
 
 // 2) SDE registry scoring engine regression. Load canonical core/language dependencies.
 const sde={console};sde.window=sde;vm.createContext(sde);loadInto(sde,'includes/specialty-code-normalization.js');loadInto(sde,'includes/education-core.js');loadInto(sde,'includes/language-calculations.js');loadInto(sde,'includes/sde-registry-calculations.js');

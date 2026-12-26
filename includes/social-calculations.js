@@ -33,7 +33,8 @@
 
   function calculate(options = {}) {
     const rawChildren = nonNegativeInteger(options.children);
-    const children = clampChildren(rawChildren);
+    // Existing numeric inputs retain their technical cap; per-child guide has no statutory cap.
+    const children = options.uncappedChildren === true ? rawChildren : clampChildren(rawChildren);
     const childrenPoints = children * RULES.childPoints;
 
     const candidatePercent = clampPercent(options.candidateDisability);
@@ -44,7 +45,7 @@
     const marriageYears4Plus = Boolean(options.marriageYears4Plus);
 
     const warnings = [];
-    if (rawChildren > RULES.maxChildren) {
+    if (options.uncappedChildren !== true && rawChildren > RULES.maxChildren) {
       warnings.push("Ο αριθμός τέκνων περιορίστηκε στο ανώτατο όριο των 20.");
     }
     const eligibleDisabilities = [];

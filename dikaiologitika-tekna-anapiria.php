@@ -2,127 +2,99 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-<!-- UI consolidation v3.20: simplified flow + shared design system -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <?php require __DIR__ . '/includes/head-pwa.php'; ?>
-<title>Οδηγός δικαιολογητικών τέκνων και αναπηρίας</title>
+  <title>Οδηγός δικαιολογητικών τέκνων και αναπηρίας</title>
   <link rel="stylesheet" href="<?php echo htmlspecialchars(edu_asset_url('assets/common.css'), ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="stylesheet" href="<?php echo htmlspecialchars(edu_asset_url('assets/children-disability.css'), ENT_QUOTES, 'UTF-8'); ?>">
 </head>
-<body data-edu-draft-persist="off" class="edu-ui edu-guide-standard edu-guide-children-disability">
+<body data-edu-draft-persist="off" class="edu-ui edu-calc-standard edu-page-children-disability">
 <?php require_once __DIR__ . '/includes/header.php'; ?>
-<div class="app-box edu-modernized">
-<section class="hero edu-legacy-hero">
-<h1>Οδηγός δικαιολογητικών τέκνων και αναπηρίας</h1>
-<p class="intro">Ενδεικτικός οδηγός για τα κοινωνικά κριτήρια: <strong>αριθμός τέκνων</strong> και <strong>αναπηρία 50% και άνω</strong>, χωρίς περιττές διπλές ερωτήσεις.</p>
-</section>
+<?php require_once __DIR__ . '/includes/components/calculator-layout.php'; ?>
+<div class="app" id="childrenDisabilityGuide">
+<?php calculatorHero(array(
+    'title' => 'Οδηγός δικαιολογητικών τέκνων και αναπηρίας',
+    'intro' => 'Εξατομικευμένος έλεγχος κοινωνικών κριτηρίων και αποδεικτικών για τους πίνακες Γενικής Εκπαίδευσης.',
+    'badges' => array('1ΓΕ/2026', '2ΓΕ/2026', 'Ημερομηνία αναφοράς: 27/05/2026')
+)); ?>
+<div class="note guide-date-note"><strong>Χρόνος αναφοράς:</strong> λήξη αιτήσεων ΑΣΕΠ 27/05/2026, ώρα 14:00. Η προθεσμία επικαιροποίησης δικαιολογητικών στο ΟΠΣΥΔ ήταν 29/05/2026, ώρα 14:00. Για άλλη προκήρυξη απαιτείται νέος έλεγχος.</div>
+<noscript><p class="note">Για τον διαδραστικό έλεγχο χρειάζεται ενεργοποιημένη JavaScript.</p></noscript>
+<?php calculatorColumnsStart(); ?>
+<?php calculatorMainStart(array('id'=>'guideInputs')); ?>
+  <?php calculatorCardStart(array('title'=>'Κοινωνικά κριτήρια')); ?>
+    <div class="field">
+      <label for="criterion">Ποιο κριτήριο θέλεις να ελέγξεις;</label>
+      <select id="criterion" autocomplete="off">
+        <option value="">— Επιλογή —</option>
+        <option value="children">Αριθμός τέκνων</option>
+        <option value="disability">Αναπηρία</option>
+        <option value="both">Τέκνα και αναπηρία</option>
+      </select>
+    </div>
+    <p class="cap">Δεν ζητούνται ονόματα, αριθμοί μητρώου ή διαγνώσεις. Οι απαντήσεις δεν αποθηκεύονται σε πρόχειρο και ο υπολογισμός γίνεται στη συσκευή σου.</p>
+  <?php calculatorCardEnd(); ?>
 
-<div class="question">
-<label for="criterion">Ποιο κοινωνικό κριτήριο θέλεις να ελέγξεις;</label>
-<select id="criterion">
-<option value="">-- Επιλογή --</option>
-<option value="children">Αριθμός τέκνων</option>
-<option value="disability">Αναπηρία 50% και άνω</option>
-<option value="both">Τέκνα και αναπηρία</option>
-</select>
-</div>
+  <?php calculatorCardStart(array('id'=>'childrenQuestions','title'=>'Τέκνα','attrs'=>array('hidden'=>true))); ?>
+    <p class="cap">Πρόσθεσε ένα πλαίσιο για κάθε τέκνο που θέλεις να ελέγξεις. Το ίδιο τέκνο μπορεί να αφορά και τα δύο κριτήρια.</p>
+    <div id="childRows"></div>
+    <button class="secondary guide-add" type="button" id="addChildBtn">+ Προσθήκη τέκνου</button>
+  <?php calculatorCardEnd(); ?>
 
-<div id="childrenQuestions" class="hidden">
-<div class="question">
-<label for="childCase">Ποια περίπτωση τέκνου/τέκνων δηλώνεις;</label>
-<select id="childCase">
-<option value="">-- Επιλογή --</option>
-<option value="under23">Άγαμο τέκνο που δεν έχει συμπληρώσει το 23ο έτος</option>
-<option value="student25">Άγαμο τέκνο που σπουδάζει σε Α.Ε.Ι. ή ομοταγές ίδρυμα αλλοδαπής και δεν έχει συμπληρώσει το 25ο έτος</option>
-<option value="military25">Άγαμο τέκνο που εκπληρώνει στρατιωτικές υποχρεώσεις και δεν έχει συμπληρώσει το 25ο έτος</option>
-<option value="mixed">Περισσότερες από μία περιπτώσεις</option>
-<option value="unknown">Δεν είμαι σίγουρος/η</option>
-</select>
-</div>
+  <?php calculatorCardStart(array('id'=>'disabilityQuestions','title'=>'Αναπηρία υποψηφίου / συζύγου','attrs'=>array('hidden'=>true))); ?>
+    <p class="cap">Για αναπηρία τέκνου χρησιμοποίησε το αντίστοιχο πλαίσιο στην ενότητα «Τέκνα». Μοριοδοτείται μόνο το υψηλότερο επιλέξιμο ποσοστό.</p>
+    <div id="adultDisabilities"></div>
+  <?php calculatorCardEnd(); ?>
 
-<div class="question">
-<label for="familyCertificateStatus">Τα στοιχεία των τέκνων φαίνονται σωστά στο πιστοποιητικό οικογενειακής κατάστασης / Ο.Π.ΣΥ.Δ.;</label>
-<select id="familyCertificateStatus">
-<option value="">-- Επιλογή --</option>
-<option value="yes">Ναι</option>
-<option value="no">Όχι / χρειάζεται διόρθωση</option>
-<option value="unknown">Δεν είμαι σίγουρος/η</option>
-</select>
-</div>
+  <?php calculatorCardStart(array('id'=>'familyQuestions','title'=>'Πιστοποιητικό οικογενειακής κατάστασης','attrs'=>array('hidden'=>true))); ?>
+    <p class="cap">Κοινός έλεγχος για τις δηλώσεις τέκνων ή συζύγου. Επίλεξε και τις δύο αρχές αν χρειάζονται διαφορετικά πιστοποιητικά.</p>
+    <div id="familyFields"></div>
+  <?php calculatorCardEnd(); ?>
+  <div class="actions edu-actions">
+    <button type="button" id="showDocumentsBtn" data-edu-primary-action="true" data-edu-result-target="#result" disabled>Δικαιολογητικά και αποτέλεσμα</button>
+    <button type="button" class="secondary" id="resetBtn">Καθαρισμός</button>
+  </div>
+<?php calculatorMainEnd(); ?>
+<?php calculatorResultsStart(array('id'=>'guideSummary')); ?>
+  <h2>Εκτίμηση μορίων</h2>
+  <?php calculatorScoreHeader(array('value_id'=>'declaredScore','value'=>'—','label'=>'Μόρια βάσει απαντήσεων')); ?>
+  <div class="result-row"><span>Αριθμός τέκνων</span><strong id="childrenScore">—</strong></div>
+  <div class="result-row"><span>Αναπηρία</span><strong id="disabilityScore">—</strong></div>
+  <div class="result-row"><span>Με δηλωμένα αποδεικτικά</span><strong id="documentedScore">—</strong></div>
+  <p class="cap" id="highestDisability"></p>
+  <p id="guideStatus" class="note" role="status" aria-live="polite">Επίλεξε κοινωνικό κριτήριο.</p>
+  <p class="cap">Η εκτίμηση με δηλωμένα αποδεικτικά δεν αποτελεί πιστοποίηση ή έγκριση από ΑΣΕΠ/ΟΠΣΥΔ.</p>
+<?php calculatorResultsEnd(); ?>
+<?php calculatorColumnsEnd(); ?>
 
-<div class="question">
-<label>Υπάρχει ειδική οικογενειακή κατάσταση;</label>
-<div class="checkbox-group">
-<label><input type="checkbox" name="familySpecialCase" value="divorce"> Διαζύγιο / λύση γάμου / λύση συμφώνου συμβίωσης</label>
-<label><input type="checkbox" name="familySpecialCase" value="separation"> Διάσταση ή χωριστή διαβίωση χωρίς κοινή επιμέλεια</label>
-<label><input type="checkbox" name="familySpecialCase" value="unmarried"> Τέκνο χωρίς γάμο ή χωρίς σύμφωνο συμβίωσης των γονέων</label>
-<label><input type="checkbox" name="familySpecialCase" value="adopted"> Υιοθετημένο ή νομίμως αναγνωρισμένο τέκνο</label>
-<label><input type="checkbox" name="familySpecialCase" value="none"> Όχι, δεν υπάρχει ειδική περίπτωση</label>
-</div>
-</div>
-</div>
-
-<div id="disabilityQuestions" class="hidden">
-<div class="question">
-<label for="disabilityPerson">Ποιο πρόσωπο αφορά η αναπηρία;</label>
-<select id="disabilityPerson">
-<option value="">-- Επιλογή --</option>
-<option value="candidate">Υποψήφιος/α</option>
-<option value="spouse">Σύζυγος</option>
-<option value="child">Τέκνο</option>
-</select>
-</div>
-
-<div class="question">
-<label for="disabilityPercent">Ποσοστό αναπηρίας (%)</label>
-<input type="number" id="disabilityPercent" min="0" max="100" step="1" placeholder="π.χ. 67">
-<p class="small-note edu-mt-7 edu-mb-0">Το εργαλείο ελέγχει αυτόματα αν το ποσοστό είναι τουλάχιστον 50%.</p>
-</div>
-
-<div id="spouseMarriageQuestion" class="question hidden">
-<label for="marriageYears4Plus">Ο έγγαμος βίος έχει διαρκέσει τουλάχιστον 4 έτη;</label>
-<select id="marriageYears4Plus">
-<option value="">-- Επιλογή --</option>
-<option value="yes">Ναι</option>
-<option value="no">Όχι</option>
-<option value="unknown">Δεν είμαι σίγουρος/η</option>
-</select>
-</div>
-
-<div id="candidateMentalQuestion" class="question hidden">
-<label for="candidateMentalCondition">Η αναπηρία του/της υποψηφίου οφείλεται, έστω και κατά ποσοστό, σε ψυχική πάθηση;</label>
-<select id="candidateMentalCondition">
-<option value="">-- Επιλογή --</option>
-<option value="no">Όχι</option>
-<option value="yes">Ναι</option>
-<option value="unknown">Δεν είμαι σίγουρος/η</option>
-</select>
-</div>
-
-<div class="question">
-<label for="disabilityCertificate">Τι πιστοποιητικό αναπηρίας υπάρχει;</label>
-<select id="disabilityCertificate">
-<option value="">-- Επιλογή --</option>
-<option value="kepa">Πιστοποιητικό ΚΕ.Π.Α. σε ισχύ</option>
-<option value="military_committees">Πιστοποιητικό σε ισχύ από Α.Σ.Υ.Ε., Α.Ν.Υ.Ε., Α.Α.Υ.Ε., Ελληνική Αστυνομία ή Πυροσβεστικό Σώμα</option>
-<option value="old_valid">Παλαιότερη γνωμάτευση που εξακολουθεί να γίνεται δεκτή σύμφωνα με την προκήρυξη</option>
-<option value="expired">Έχει λήξει ή δεν είναι σαφές αν είναι σε ισχύ</option>
-<option value="none">Δεν υπάρχει πιστοποιητικό</option>
-<option value="unknown">Δεν είμαι σίγουρος/η</option>
-</select>
-</div>
-</div>
-
-<button type="button" class="guide-submit" id="showDocumentsBtn" data-edu-primary-action="true" data-edu-result-target="#result">Εμφάνιση ενδεικτικών δικαιολογητικών</button>
-<div id="result" class="result"></div>
-
-<p class="small-note">Το εργαλείο παρέχει ενδεικτική καθοδήγηση και δεν αντικαθιστά την επίσημη προκήρυξη, τις οδηγίες του Α.Σ.Ε.Π., τον έλεγχο του Ο.Π.ΣΥ.Δ. ή τον έλεγχο των αρμόδιων υπηρεσιών.</p>
+<?php calculatorCardStart(array('id'=>'result','title'=>'Έλεγχος και λίστα δικαιολογητικών','attrs'=>array('tabindex'=>'-1'))); ?>
+  <p id="guideEmpty" class="cap">Συμπλήρωσε τις επιλογές για να εμφανιστεί εδώ η εξατομικευμένη λίστα.</p>
+  <div id="guideOutput" hidden>
+    <div id="guidePrintSummary"></div>
+    <h3>Ανά τέκνο / πρόσωπο</h3>
+    <div id="personResults"></div>
+    <h3>Συγκεντρωτική λίστα</h3>
+    <p class="cap">Τα κοινά δικαιολογητικά εμφανίζονται μία φορά. Οι ενδείξεις βασίζονται αποκλειστικά στις απαντήσεις σου.</p>
+    <ul class="guide-doc-list" id="documentChecklist"></ul>
+    <div class="actions edu-actions guide-output-actions">
+      <button type="button" class="secondary" id="copyGuideBtn">Αντιγραφή λίστας</button>
+      <button type="button" class="secondary" id="printGuideBtn">Εκτύπωση / PDF</button>
+    </div>
+    <p id="copyGuideStatus" class="cap" role="status"></p>
+  </div>
+<?php calculatorCardEnd(); ?>
+<p class="cap guide-disclaimer">Ενδεικτικός οδηγός για τις 1ΓΕ/2026 και 2ΓΕ/2026. Δεν υποκαθιστά την επίσημη προκήρυξη, τις οδηγίες του ΑΣΕΠ ή τον διοικητικό έλεγχο του ΟΠΣΥΔ.</p>
 <?php sourceCardStart(); ?>
-  <p>Προκηρύξεις Α.Σ.Ε.Π. <strong>1ΓΕ/2026</strong> και <strong>2ΓΕ/2026</strong>, κοινωνικά κριτήρια και δικαιολογητικά για τέκνα και αναπηρία.</p>
-  <?php sourceCardLinksStart(); ?><?php sourceCardLink('https://info.asep.gr/node/78700', '1ΓΕ/2026 — ΑΣΕΠ ↗'); ?><?php sourceCardLink('https://info.asep.gr/node/78701', '2ΓΕ/2026 — ΑΣΕΠ ↗'); ?><?php sourceCardLink('https://info.asep.gr/node/78799', 'Υποβολή αιτήσεων & δικαιολογητικών ΟΠΣΥΔ — ΑΣΕΠ ↗'); ?><?php sourceCardLinksEnd(); ?>
+  <p>Προκηρύξεις ΑΣΕΠ <strong>1ΓΕ/2026 (ΦΕΚ ΑΣΕΠ 21/29.04.2026)</strong> και <strong>2ΓΕ/2026 (ΦΕΚ ΑΣΕΠ 22/29.04.2026)</strong>, Κεφάλαιο Γ΄ (κοινωνικά κριτήρια) και Κεφάλαιο Δ΄ (αποδεικτικά, αριθμός τέκνων και αναπηρία). Η αναζήτηση του ελληνικού πιστοποιητικού οικογενειακής κατάστασης γίνεται αυτεπάγγελτα μετά το σχετικό αίτημα στο ΟΠΣΥΔ.</p>
+  <?php sourceCardLinksStart(); ?>
+  <?php sourceCardLink('https://info.asep.gr/node/78700', '1ΓΕ/2026 — ΑΣΕΠ'); ?>
+  <?php sourceCardLink('https://info.asep.gr/node/78701', '2ΓΕ/2026 — ΑΣΕΠ'); ?>
+  <?php sourceCardLink('https://info.asep.gr/node/78799', 'Προθεσμίες και οδηγίες ΟΠΣΥΔ — ΑΣΕΠ'); ?>
+  <?php sourceCardLinksEnd(); ?>
 <?php sourceCardEnd(); ?>
 </div>
-
+<script src="<?php echo htmlspecialchars(edu_asset_url('includes/social-calculations.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
+<script src="<?php echo htmlspecialchars(edu_asset_url('includes/children-disability-documents.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
 <script src="<?php echo htmlspecialchars(edu_asset_url('includes/children-disability-documents-ui.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
 <script src="<?php echo htmlspecialchars(edu_asset_url('assets/common.js'), ENT_QUOTES, 'UTF-8'); ?>"></script>

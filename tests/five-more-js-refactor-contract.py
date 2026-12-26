@@ -36,10 +36,11 @@ for php,js in targets.items():
 children=(ROOT/'dikaiologitika-tekna-anapiria.php').read_text(encoding='utf-8')
 children_js=(ROOT/'includes/children-disability-documents-ui.js').read_text(encoding='utf-8')
 check('id="showDocumentsBtn"' in children, 'children guide submit button has stable id')
-for token in ['criterionSelect.addEventListener("change",updateVisibility)',
-              'disabilityPersonSelect.addEventListener("change",updateDisabilityPersonUI)',
-              'showDocumentsBtn.addEventListener("click",showDocuments)']:
+for token in ["criterionSelect.addEventListener('change',changeCriterion)",
+              "root.addEventListener('change'", "showDocumentsBtn.addEventListener('click'",
+              "$('addChildBtn').addEventListener('click'", "childRows.addEventListener('click'"]:
     check(token in children_js, 'children guide external binding: '+token.split('.addEventListener')[0])
+check(children.index('social-calculations.js') < children.index('children-disability-documents.js') < children.index('children-disability-documents-ui.js'), 'children guide loads engine before UI')
 
 # 4EA / 5EA UI controllers keep key behavior and action bindings.
 js4=(ROOT/'includes/asep-4ea-ui.js').read_text(encoding='utf-8')

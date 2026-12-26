@@ -7,12 +7,13 @@ config=(ROOT/'includes/config.php').read_text(encoding='utf-8')
 sw=(ROOT/'service-worker.js').read_text(encoding='utf-8')
 verified=[
  'posa-paravola.php','dikaiologitika-titlon-spoudon.php','ypologismos-morion-onaseia.php',
- 'odigos-enstasis.php','dikaiologitika-tekna-anapiria.php','ypologismos-morion-apospasis-exoteriko.php',
+ 'odigos-enstasis.php','ypologismos-morion-apospasis-exoteriko.php',
  'metatropi-klimakas.php'
 ]
 for tool in verified:
     pat=rf"'{re.escape(tool)}'\s*=>\s*array\(.*?'status'\s*=>\s*'verified'.*?'version'\s*=>\s*'3\.22\.92'"
     assert re.search(pat,legal,re.S), f'missing verified v3.22.92 audit entry: {tool}'
+assert re.search(r"'dikaiologitika-tekna-anapiria.php'\s*=>\s*array\([^)]*?'status'\s*=>\s*'verified'[^)]*?'version'\s*=>\s*'3\.23\.10'",legal,re.S)
 for tool in ['kena-sxoleion-login.php','adeies-ekpaideutikon.php']:
     pat=rf"'{re.escape(tool)}'\s*=>\s*array\(.*?'status'\s*=>\s*'not_applicable'.*?'version'\s*=>\s*'3\.22\.92'"
     assert re.search(pat,legal,re.S), f'missing not_applicable v3.22.92 entry: {tool}'
@@ -20,8 +21,7 @@ assert "'not_applicable' => 'Δεν απαιτεί αυτοτελή νομικό
 assert "'not_applicable' => 0" in legal
 assert "χωρίς αυτοτελή νομική λογική" in page
 assert "legal-audit-status--not_applicable" in page
-m=re.search(r"EDU_TOOLS_VERSION', '([^']+)'", config); assert m
-assert ("CACHE_PREFIX + '%s'" % m.group(1)) in sw
+assert "version.js" in config and "version.js" in sw
 # specific current rules preserved by the verified tools
 par=(ROOT/'posa-paravola.php').read_text(encoding='utf-8')
 parjs=(ROOT/'includes/paravola-ui.js').read_text(encoding='utf-8')

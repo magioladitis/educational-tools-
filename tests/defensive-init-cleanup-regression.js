@@ -12,36 +12,19 @@ function load(rel, ctx) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), ctx, { filename: rel });
 }
 
-// 1) Children/disability helpers must tolerate optional DOM pieces being absent.
+// 1) Modern children/disability controller must not initialize on other pages
+// or crash if the root/dependencies are absent.
 {
-  const elements = {
-    criterion: { value: 'disability', addEventListener() {} },
-    disabilityPerson: { value: 'spouse', addEventListener() {} },
-    disabilityPercent: { value: '', addEventListener() {} },
-    showDocumentsBtn: { addEventListener() {} }
-  };
-  const ctx = {
-    console,
-    document: {
-      getElementById(id) { return elements[id] || null; },
-      querySelectorAll() { return []; }
-    }
-  };
+  const elements={criterion:{value:'disability',addEventListener(){}}};
+  const ctx={console,document:{getElementById(id){return elements[id]||null;}}};
   vm.createContext(ctx);
-  let loaded = true;
-  try { load('includes/children-disability-documents-ui.js', ctx); } catch (e) { loaded = false; }
-  ok('children/disability module loads with optional panels missing', loaded);
-  let visibilitySafe = true;
-  try { ctx.updateVisibility(); } catch (e) { visibilitySafe = false; }
-  ok('updateVisibility tolerates missing optional panels/result', visibilitySafe);
-  let personSafe = true;
-  try { ctx.updateDisabilityPersonUI(); } catch (e) { personSafe = false; }
-  ok('updateDisabilityPersonUI tolerates missing spouse/candidate panels', personSafe);
-  delete elements.criterion;
-  let documentsSafe = true;
-  try { ctx.showDocuments(); } catch (e) { documentsSafe = false; }
-  ok('showDocuments tolerates missing criterion/result nodes', documentsSafe);
-  ok('missing value resolves to empty string', ctx.valueOf('doesNotExist') === '');
+  let loaded=true;
+  try { load('includes/children-disability-documents-ui.js',ctx); } catch(e){loaded=false;}
+  ok('children/disability module safely skips missing root',loaded);
+  elements.childrenDisabilityGuide={};
+  try { load('includes/children-disability-documents-ui.js',ctx); } catch(e){loaded=false;}
+  ok('children/disability module safely skips missing dependencies',loaded);
+  ok('children/disability controller does not leak old global handlers',typeof ctx.showDocuments==='undefined');
 }
 
 function checkReadyStateModule(rel, apiName, componentSelector) {
