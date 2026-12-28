@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "year": "2026–27",
   "competitions": [
     {
@@ -9,16 +9,31 @@
       "levels": [
         "Λύκειο"
       ],
-      "details": "Λύκεια · Αναμένεται επιβεβαίωση ημερομηνιών",
+      "details": "16ος Πανελλαδικός Μαθητικός Διαγωνισμός Φιλοσοφικού Δοκιμίου. Το σχολείο αποστέλλει την κατάσταση συμμετοχής σε PDF στην οικεία ΔΔΕ μέσω της επίσημης αλληλογραφίας του.",
       "url": "https://contest.philosophy-upatras.gr/",
       "link": "Σελίδα διαγωνισμού",
       "events": [
         {
-          "date": "",
-          "label": "Προκριματική φάση",
-          "deadline": false
+          "date": "2027-02-13",
+          "label": "Προκριματική φάση στις 09:00 στα τοπικά διαγωνιστικά κέντρα",
+          "deadline": false,
+          "eventId": "0"
+        },
+        {
+          "date": "2027-02-01",
+          "label": "Λήξη υποβολής καταστάσεων συμμετοχής σχολείων στη ΔΔΕ",
+          "deadline": true,
+          "eventId": "1"
+        },
+        {
+          "date": "2027-04-02",
+          "until": "2027-04-04",
+          "label": "Τελική φάση με φυσική παρουσία, 2–4 Απριλίου",
+          "deadline": false,
+          "eventId": "2"
         }
-      ]
+      ],
+      "notice": "https://contest.philosophy-upatras.gr/wp-content/uploads/2026/12/1601_kanonismos_2026-2027.pdf"
     },
     {
       "id": "22",
@@ -34,17 +49,20 @@
         {
           "date": "2026-12-21",
           "label": "Παρουσίαση στις 11:00 και έναρξη υποβολών",
-          "deadline": false
+          "deadline": false,
+          "eventId": "0"
         },
         {
           "date": "2027-01-31",
           "label": "Λήξη υποβολής ιδεών",
-          "deadline": true
+          "deadline": true,
+          "eventId": "1"
         },
         {
           "date": "2027-02-26",
           "label": "Παρουσίαση ιδεών στην επιτροπή",
-          "deadline": false
+          "deadline": false,
+          "eventId": "2"
         }
       ]
     },
@@ -60,12 +78,14 @@
         {
           "date": "2027-01-01",
           "label": "Έναρξη διαγωνισμού",
-          "deadline": false
+          "deadline": false,
+          "eventId": "0"
         },
         {
           "date": "2027-05-12",
           "label": "Λήξη περιόδου διεξαγωγής",
-          "deadline": false
+          "deadline": false,
+          "eventId": "1"
         }
       ]
     },
@@ -81,17 +101,20 @@
         {
           "date": "2027-01-16",
           "label": "Έναρξη διαδικτυακών σεμιναρίων",
-          "deadline": false
+          "deadline": false,
+          "eventId": "0"
         },
         {
           "date": "2027-01-30",
           "label": "Λήξη δηλώσεων συμμετοχής",
-          "deadline": true
+          "deadline": true,
+          "eventId": "1"
         },
         {
           "date": "2027-04-09",
           "label": "Λήξη υποβολής έργων",
-          "deadline": true
+          "deadline": true,
+          "eventId": "2"
         }
       ]
     },
@@ -110,7 +133,8 @@
         {
           "date": "2027-02-08",
           "label": "Αποστολή δοκιμίου PDF στην επιτροπή",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         }
       ]
     },
@@ -130,13 +154,15 @@
         {
           "date": "2027-02-18",
           "label": "Λήξη αιτήσεων",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-03-17",
           "label": "Φεστιβάλ 17–19 Μαρτίου",
           "deadline": false,
-          "until": "2027-03-19"
+          "until": "2027-03-19",
+          "eventId": "1"
         }
       ]
     },
@@ -156,7 +182,8 @@
         {
           "date": "2027-03-19",
           "label": "Λήξη διαγωνισμού στις 23:59",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         }
       ]
     },
@@ -175,7 +202,8 @@
         {
           "date": "2027-04-03",
           "label": "Λήξη ηλεκτρονικού διαγωνισμού συνθήματος",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         }
       ]
     },
@@ -195,18 +223,27 @@
         {
           "date": "2027-04-04",
           "label": "Λήξη αιτήσεων",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-04-21",
           "label": "Ανακοίνωση αποτελεσμάτων",
-          "deadline": false
+          "deadline": false,
+          "eventId": "1"
         },
         {
           "date": "2027-05-10",
           "label": "Βράβευση 10–14 Μαΐου, αναμένεται ακριβής ημέρα",
           "deadline": false,
-          "until": "2027-05-14"
+          "until": "2027-05-14",
+          "eventId": "2"
+        },
+        {
+          "date": "2027-01-13",
+          "label": "Διαδικτυακή ενημέρωση ΙΕΠ και ΕΝΕ στο YouTube, 16:00–18:00",
+          "deadline": false,
+          "eventId": "iep-briefing"
         }
       ]
     },
@@ -226,17 +263,20 @@
         {
           "date": "2026-12-10",
           "label": "Λήξη αιτήσεων συμμετοχής",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-03-30",
           "label": "Αποστολή έργου και ψηφιακής φωτογραφίας",
-          "deadline": true
+          "deadline": true,
+          "eventId": "1"
         },
         {
           "date": "2027-06-30",
           "label": "Προαιρετική δήλωση για επιστροφή έργου ζωγραφικής",
-          "deadline": false
+          "deadline": false,
+          "eventId": "2"
         }
       ]
     },
@@ -256,12 +296,14 @@
         {
           "date": "2026-12-10",
           "label": "Λήξη αιτήσεων συμμετοχής",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-03-30",
           "label": "Ηλεκτρονική αποστολή κοινωνικού σποτ",
-          "deadline": true
+          "deadline": true,
+          "eventId": "1"
         }
       ]
     },
@@ -281,17 +323,20 @@
         {
           "date": "2026-12-10",
           "label": "Λήξη αιτήσεων συμμετοχής",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-03-30",
           "label": "Αποστολή έργου και ψηφιακής φωτογραφίας",
-          "deadline": true
+          "deadline": true,
+          "eventId": "1"
         },
         {
           "date": "2027-06-30",
           "label": "Προαιρετική δήλωση για επιστροφή έργου ζωγραφικής",
-          "deadline": false
+          "deadline": false,
+          "eventId": "2"
         }
       ]
     },
@@ -311,17 +356,20 @@
         {
           "date": "2026-12-10",
           "label": "Λήξη αιτήσεων συμμετοχής",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-03-30",
           "label": "Αποστολή έργου και ψηφιακής φωτογραφίας",
-          "deadline": true
+          "deadline": true,
+          "eventId": "1"
         },
         {
           "date": "2027-06-30",
           "label": "Προαιρετική δήλωση για επιστροφή έργου ζωγραφικής",
-          "deadline": false
+          "deadline": false,
+          "eventId": "2"
         }
       ]
     },
@@ -341,12 +389,14 @@
         {
           "date": "2026-12-10",
           "label": "Λήξη αιτήσεων συμμετοχής",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-03-30",
           "label": "Ηλεκτρονική αποστολή κοινωνικού σποτ",
-          "deadline": true
+          "deadline": true,
+          "eventId": "1"
         }
       ]
     },
@@ -367,7 +417,8 @@
         {
           "date": "2027-04-05",
           "label": "Αποστολή έργων από τα σχολεία",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         }
       ]
     },
@@ -386,23 +437,27 @@
         {
           "date": "2027-02-20",
           "label": "Αίτηση σχολείου με πρόταση 250–300 λέξεων",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-03-15",
           "label": "Έως αυτή την ημέρα επιβεβαίωση συμμετοχής και αποστολή εισηγήσεων",
-          "deadline": true
+          "deadline": true,
+          "eventId": "1"
         },
         {
           "date": "2027-03-24",
           "label": "Ανακοίνωση προγράμματος έως 24 Μαρτίου",
-          "deadline": false
+          "deadline": false,
+          "eventId": "2"
         },
         {
           "date": "2027-04-08",
           "label": "Διεξαγωγή συνεδρίου 8–10 Απριλίου",
           "deadline": false,
-          "until": "2027-04-10"
+          "until": "2027-04-10",
+          "eventId": "3"
         }
       ]
     },
@@ -422,37 +477,108 @@
         {
           "date": "2027-01-18",
           "label": "Λήξη ηλεκτρονικών εγγραφών ομάδων από εκπαιδευτικούς",
-          "deadline": true
+          "deadline": true,
+          "eventId": "0"
         },
         {
           "date": "2027-01-19",
           "label": "Έναρξη 1ου σταδίου",
-          "deadline": false
+          "deadline": false,
+          "eventId": "1"
         },
         {
           "date": "2027-02-03",
           "label": "Λήξη 1ου σταδίου",
-          "deadline": true
+          "deadline": true,
+          "eventId": "2"
         },
         {
           "date": "2027-02-05",
           "label": "Αποτελέσματα 1ου σταδίου",
-          "deadline": false
+          "deadline": false,
+          "eventId": "3"
         },
         {
           "date": "2027-02-06",
           "label": "Έναρξη 2ου σταδίου",
-          "deadline": false
+          "deadline": false,
+          "eventId": "4"
         },
         {
           "date": "2027-03-03",
           "label": "Λήξη 2ου σταδίου",
-          "deadline": true
+          "deadline": true,
+          "eventId": "5"
         },
         {
           "date": "2027-04-02",
           "label": "Τελικά αποτελέσματα",
-          "deadline": false
+          "deadline": false,
+          "eventId": "6"
+        }
+      ]
+    },
+    {
+      "id": "nextgen27",
+      "title": "NextGen Innovators 2027 · 7ος Πανελλήνιος Μαθητικός Διαγωνισμός Επιχειρηματικότητας",
+      "topic": "Επιχειρηματικότητα",
+      "levels": [
+        "Γυμνάσιο",
+        "Λύκειο"
+      ],
+      "details": "Envolve Entrepreneurship · Γυμνάσια, ΓΕΛ και ΕΠΑΛ Ελλάδας και Ομογένειας. Δωρεάν συμμετοχή μαθητικών ομάδων με εκπαιδευτικό συντονιστή. Υπό την αιγίδα του ΥΠΑΙΘΑ (114136/ΓΔ4). Ο τελικός θα γίνει τον Μάιο 2027 (ημερομηνία σε αναμονή).",
+      "url": "https://envolveglobal.org/el/mathitikos-diagonismos/",
+      "link": "Σελίδα διαγωνισμού",
+      "application": "https://forms.monday.com/forms/b9830bce7ac1eaeaa9f5ee8e0958990e?r=euc1",
+      "events": [
+        {
+          "date": "2027-02-26",
+          "label": "Λήξη υποβολής επιχειρηματικών προτάσεων",
+          "deadline": true,
+          "eventId": "submission"
+        },
+        {
+          "date": "",
+          "label": "Τελικός τον Μάιο 2027 (αναμένεται ακριβής ημερομηνία)",
+          "deadline": false,
+          "eventId": "final"
+        }
+      ]
+    },
+    {
+      "id": "panekfe-video27",
+      "title": "ΠΑΝΕΚΦΕ · Video-πειράματα στο Γυμνάσιο 2027",
+      "topic": "Φυσικές επιστήμες",
+      "levels": [
+        "Γυμνάσιο"
+      ],
+      "details": "Όλες οι τάξεις Γυμνασίου · Μαθητικές ομάδες με καθοδήγηση εκπαιδευτικού, έγγραφη γονική συναίνεση, δωρεάν συμμετοχή. Έως 2 βίντεο ανά σχολείο διαφορετικών αντικειμένων, 2–5 λεπτά, με πείραμα των μαθητών (όχι προϊόν ΤΝ), ανάρτηση στο ΠΣΔ ή YouTube ως μη δημόσιο. Προκήρυξη 169/15-12-2026. Η §Β ορίζει αιτήσεις πριν από 1/3, ενώ το παράρτημα έως 1/3· ασφαλής υποβολή 28/2.",
+      "url": "https://panekfe.gr/",
+      "link": "Ιστότοπος ΠΑΝΕΚΦΕ",
+      "events": [
+        {
+          "date": "2027-01-11",
+          "label": "Ενεργοποίηση φόρμας υποβολής συνδέσμου βίντεο",
+          "deadline": false,
+          "eventId": "video-open"
+        },
+        {
+          "date": "2027-02-28",
+          "label": "Ασφαλής ημερομηνία αίτησης (πριν από 1/3/2027)",
+          "deadline": true,
+          "eventId": "application"
+        },
+        {
+          "date": "2027-04-02",
+          "label": "Λήξη υποβολής συνδέσμων βίντεο",
+          "deadline": true,
+          "eventId": "video-deadline"
+        },
+        {
+          "date": "2027-05-21",
+          "label": "Ολοκλήρωση αξιολόγησης έως 21 Μαΐου",
+          "deadline": false,
+          "eventId": "evaluation"
         }
       ]
     }
